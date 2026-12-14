@@ -166,3 +166,15 @@ body.clean-view .eye-toggle{position:fixed!important;top:calc(14px + env(safe-ar
 body.clean-view .eye-toggle #eyeLabel{display:none}
 body.clean-view .eye-toggle #eyeIcon{font-size:20px;line-height:1}
 body.clean-view .eye-toggle:hover,body.clean-view .eye-toggle:focus-visible{opacity:1!important}
+
+/* Ngôi sao bấm được (không đổi giao diện) + khung phát video */
+.tree-area .star{pointer-events:auto;cursor:default}
+.tree-area .star::after{content:"";position:absolute;inset:-14px;border-radius:50%}
+html.sv-open{overflow:hidden}
+#starVideoModal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#1a0205e6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .26s ease}
+#starVideoModal[hidden]{display:none}
+#starVideoModal.show{opacity:1}
+#starVideoModal video{display:block;height:min(92vh,calc(94vw*16/9));max-width:94vw;aspect-ratio:9/16;background:#000;border-radius:14px;border:1px solid #f4cb8b66;box-shadow:0 0 0 4px #00000040,0 24px 80px #000a,0 0 60px #ffb52733;transform:scale(.92);transition:transform .32s cubic-bezier(.2,.9,.3,1.1)}
+#starVideoModal.show video{transform:scale(1)}
+#starVideoModal .sv-close{position:fixed;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:42px;height:42px;border-radius:50%;border:1px solid #f4cb8b75;background:#630e15cc;color:#ffdf9c;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+#starVideoModal .sv-close:hover,#starVideoModal .sv-close:focus-visible{background:#8a1a22}
