@@ -126,7 +126,54 @@ musicToggle.onclick=()=>{if(audio.paused){wantsMusic=true;savePref('christmas-mu
 if(wantsMusic){playMusic();document.addEventListener('click',e=>{if(!musicToggle.contains(e.target)&&wantsMusic&&audio.paused)playMusic()},{once:true})}
 syncMusic();
 const eyeToggle=$('eyeToggle');
-function setCleanView(on){document.body.classList.toggle('clean-view',on);eyeToggle.setAttribute('aria-pressed',String(on));eyeToggle.setAttribute('aria-label',on?'Hiện giao diện':'Ẩn giao diện');eyeToggle.title=on?'Hiện giao diện':'Ẩn giao diện'}
+const presentation=$('presentationSlide'),presentationHeading=$('presentationHeading');
+let slideActive=false,slidePaused=false,slideIdx=0,slideElapsed=0,slideDuration=0,slideLast=0,slideRaf=0,slideManualScroll=false;
+const wordCount=text=>String(text).trim().split(/\s+/u).filter(Boolean).length;
+// Separate reading rates for Vietnamese and English plus time to view the photo.
+function readingDuration(wish){return Math.max(12000,Math.ceil(6000+1000*(wordCount(wish[1])/3.8+wordCount(wish[3])/3.3)))}
+function renderSlide(index){
+ if(!presentation)return;
+ slideIdx=((index%memories.length)+memories.length)%memories.length;const item=memories[slideIdx],wish=wishes[slideIdx];
+ $('slideCounter').textContent='KỶ NIỆM '+String(slideIdx+1).padStart(2,'0')+' / '+memories.length;
+ $('slideImage').src=item.src;$('slideImage').alt='Kỷ niệm '+(slideIdx+1)+' — '+wish[0];
+ $('slideTitleVi').textContent=wish[0];$('slideWishVi').textContent=wish[1];$('slideTitleEn').textContent=wish[2];$('slideWishEn').textContent=wish[3];
+ slideElapsed=0;slideDuration=readingDuration(wish);slideManualScroll=false;$('slideScroll').scrollTop=0;
+ $('slideProgress').style.transform='scaleX(0)';
+ const body=$('slideBody');body.classList.remove('slide-enter');void body.offsetWidth;body.classList.add('slide-enter');
+ // Preload the next photo for a smooth transition.
+ const nextPic=new Image();nextPic.src=memories[(slideIdx+1)%memories.length].src;
+}
+function scheduleSlide(t){
+ slideRaf=0;if(!slideActive)return;
+ const dt=slideLast?Math.min(250,t-slideLast):0;slideLast=t;
+ if(!slidePaused&&!document.hidden&&!$('viewer').open){
+  slideElapsed+=dt;
+  if(slideElapsed>=slideDuration)renderSlide(slideIdx+1);
+  const r=Math.min(1,slideElapsed/slideDuration);$('slideProgress').style.transform='scaleX('+r+')';
+  const text=$('slideScroll');const overflow=Math.max(0,text.scrollHeight-text.clientHeight);
+  if(!slideManualScroll&&overflow>2){const scrollRatio=Math.max(0,Math.min(1,(slideElapsed-2300)/Math.max(1,slideDuration-5200)));text.scrollTop=overflow*scrollRatio}
+ }
+ slideRaf=requestAnimationFrame(scheduleSlide);
+}
+function updatePause(){
+ const b=$('slidePause');if(!b)return;
+ b.textContent=slidePaused?'▶':'Ⅱ';b.setAttribute('aria-pressed',String(slidePaused));b.setAttribute('aria-label',slidePaused?'Tiếp tục trình chiếu':'Tạm dừng trình chiếu');b.title=b.getAttribute('aria-label');
+}
+function startPresentation(){
+ if(!presentation||!presentationHeading)return;
+ presentation.hidden=false;presentationHeading.hidden=false;slideActive=true;slidePaused=false;slideLast=0;updatePause();renderSlide(0);
+ if(slideRaf)cancelAnimationFrame(slideRaf);slideRaf=requestAnimationFrame(scheduleSlide);
+}
+function stopPresentation(){
+ slideActive=false;slideLast=0;if(slideRaf)cancelAnimationFrame(slideRaf);slideRaf=0;
+ if(presentation)presentation.hidden=true;if(presentationHeading)presentationHeading.hidden=true;
+}
+if($('slidePause'))$('slidePause').onclick=()=>{slidePaused=!slidePaused;slideLast=0;updatePause()};
+if($('slideScroll'))for(const ev of ['wheel','touchstart','pointerdown'])$('slideScroll').addEventListener(ev,()=>{slideManualScroll=true},{passive:true});
+function setCleanView(on){
+ document.body.classList.toggle('clean-view',on);eyeToggle.setAttribute('aria-pressed',String(on));eyeToggle.setAttribute('aria-label',on?'Hiện giao diện':'Trình chiếu tự động');eyeToggle.title=on?'Hiện giao diện':'Trình chiếu tự động';
+ if(on)startPresentation();else stopPresentation();
+}
 eyeToggle.onclick=()=>setCleanView(!document.body.classList.contains('clean-view'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('viewer').open&&document.body.classList.contains('clean-view'))setCleanView(false)});
 setCleanView(false);

@@ -6,12 +6,20 @@
 <meta name="theme-color" content="#071a16">
 <title>Merry christmas 2026 An Khánh cuti</title>
 <meta name="description" content="Mỗi bức ảnh là một kỷ niệm, mỗi kỷ niệm là một lời chúc.">
-<link rel="stylesheet" href="style.css?v=20261215-bilingual">
+<link rel="stylesheet" href="style.css?v=20261215-cinema">
 </head>
 <body>
 <div class="festive-frame" aria-hidden="true"><img class="pine pine-left" src="assets/christmas-corner.svg" alt=""><img class="pine pine-right" src="assets/christmas-corner.svg" alt=""><span class="hanging-ball ball-left"></span><span class="hanging-ball ball-right"></span></div><div id="snow" aria-hidden="true"></div>
 <header class="christmas-header"><h1><span class="title-line"><span class="merry">Merry</span> <span class="christmas">christmas <span class="year">2026</span></span></span><span class="name-line"><span></span><em>An Khánh cuti</em><span></span></span></h1></header>
 <main class="tree-main">
+<section class="presentation-heading" id="presentationHeading" hidden aria-label="Merry Christmas 2026 An Khánh cuti">
+  <div class="presentation-heading-inner">
+    <div class="presentation-sparkle" aria-hidden="true">✧</div>
+    <h2 class="presentation-merry">Merry<span class="presentation-christmas">Christmas</span><span class="presentation-year">2026</span></h2>
+    <div class="presentation-rule"><span></span><b aria-hidden="true">✦</b><span></span></div>
+    <p class="presentation-name">An Khánh cuti</p>
+  </div>
+</section>
 <section class="tree-area" id="tree" tabindex="0" aria-label="Cây thông 3D. Kéo hoặc dùng phím trái phải để xoay. Chạm vào ảnh để xem lời chúc.">
 <div class="halo"></div><div class="ground"></div>
 <img id="fallbackTree" src="assets/tree.webp?v=lights" class="tree-img" alt="Cây thông Giáng sinh">
@@ -21,9 +29,23 @@
 <div id="ornaments"></div>
 <div id="loading" class="loading">Đang thắp sáng cây thông…</div>
 </section>
+<section class="presentation-slide" id="presentationSlide" hidden aria-label="Trình chiếu lời chúc Giáng sinh" aria-live="off">
+  <div class="presentation-card">
+    <div class="presentation-card-top"><span id="slideCounter">KỶ NIỆM 01 / 15</span><button type="button" class="presentation-pause" id="slidePause" aria-pressed="false" aria-label="Tạm dừng trình chiếu" title="Tạm dừng trình chiếu">Ⅱ</button></div>
+    <div class="presentation-body" id="slideBody">
+      <div class="presentation-photo"><img id="slideImage" alt="Kỷ niệm của An Khánh" decoding="async"></div>
+      <div id="slideScroll" class="presentation-scroll" tabindex="0" aria-label="Nội dung lời chúc song ngữ">
+        <div lang="vi"><span class="presentation-lang">TIẾNG VIỆT</span><h3 id="slideTitleVi"></h3><p id="slideWishVi"></p></div>
+        <div class="presentation-divider" aria-hidden="true">✧</div>
+        <div lang="en"><span class="presentation-lang">ENGLISH</span><h3 id="slideTitleEn"></h3><p id="slideWishEn"></p></div>
+      </div>
+    </div>
+    <div class="presentation-progress" aria-hidden="true"><div id="slideProgress"></div></div>
+  </div>
+</section>
 <div class="tree-controls"><button id="turnLeft" class="icon-btn" aria-label="Xoay trái">↶</button><button id="spin" class="spin" aria-pressed="false">⟳ Xoay 360°</button><button id="turnRight" class="icon-btn" aria-label="Xoay phải">↷</button></div>
 <div class="ambience-controls" aria-label="Điều khiển hiệu ứng và âm nhạc"><button id="musicToggle" class="ambience-button" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="musicLabel">Nhạc: Tắt</span></button><button id="snowToggle" class="ambience-button" type="button" aria-pressed="true"><span aria-hidden="true">❄</span> <span id="snowLabel">Tuyết: Bật</span></button><button id="eyeToggle" class="eye-toggle" type="button" aria-pressed="false" aria-label="Ẩn giao diện" title="Ẩn giao diện"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/><path class="eye-slash" d="m4 3 16 18"/></svg></button></div><p class="tree-caption">Kéo để xoay cây thông · Chạm ảnh để mở lời chúc</p>
 </main>
 <dialog id="viewer" aria-labelledby="wishTitle"><div class="dialog-top"><span id="position">KỶ NIỆM</span><button class="close icon-btn" aria-label="Đóng" id="close">×</button></div><div id="media" class="media"></div><div class="wish"><p class="eyebrow">✧ &nbsp; A CHRISTMAS WISH &nbsp; ✧</p><section class="wish-language wish-vi" lang="vi"><span class="language-label">TIẾNG VIỆT</span><h2 id="wishTitle"></h2><p id="wishText"></p></section><div class="wish-language-divider" aria-hidden="true">✧</div><section class="wish-language wish-en" lang="en"><span class="language-label">ENGLISH</span><h3 id="wishTitleEn"></h3><p id="wishTextEn"></p></section></div><div class="nav"><button id="prev" aria-label="Kỷ niệm trước">‹</button><span id="navCounter"></span><button id="next" aria-label="Kỷ niệm tiếp theo">›</button></div></dialog>
-<audio id="christmasMusic" src="assets/christmas-music.mp3" loop preload="none"></audio><script src="memories.js"></script><script src="app.js?v=20261215-bilingual"></script><script src="tree3d.js?v=20261215-lights"></script>
+<audio id="christmasMusic" src="assets/christmas-music.mp3" loop preload="none"></audio><script src="memories.js"></script><script src="app.js?v=20261215-cinema"></script><script src="tree3d.js?v=20261215-lights"></script>
 </body></html>

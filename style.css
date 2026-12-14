@@ -76,3 +76,63 @@ body #viewer .wish-language-divider{display:flex;align-items:center;justify-cont
 body #viewer .wish-language-divider:before,body #viewer .wish-language-divider:after{content:'';height:1px;background:#e7be7066;flex:1}
 body #viewer .dialog-top{position:sticky;top:0;z-index:5;background:#720f16f5}
 body #viewer .nav{position:sticky;bottom:0;z-index:5;background:#720f16f5;padding-top:8px}
+/* Cinematic three-column slideshow, visible only in eye/clean mode. */
+.presentation-heading[hidden],.presentation-slide[hidden]{display:none!important}
+.presentation-heading,.presentation-slide{min-width:0;position:relative;z-index:3}
+.clean-view .tree-main{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.08fr);grid-template-rows:minmax(0,1fr);
+ align-items:center;justify-items:center;gap:clamp(10px,1.6vw,28px);width:100%;max-width:none;height:100svh;min-height:100svh;
+ padding:clamp(18px,3.2vh,38px) clamp(18px,4vw,80px) clamp(24px,4vh,42px);box-sizing:border-box
+}
+.clean-view .presentation-heading{grid-column:1;grid-row:1;width:100%;text-align:center;pointer-events:none}
+.clean-view .tree-main .tree-area{grid-column:2;grid-row:1;width:min(100%,640px,calc((100svh - 62px)*.79));min-width:0;max-width:100%;align-self:center;justify-self:center}
+.clean-view .presentation-slide{grid-column:3;grid-row:1;align-self:center;justify-self:center;width:100%;max-width:510px;max-height:100%;min-height:0}
+.presentation-heading-inner{filter:drop-shadow(0 5px 11px #4b090866)}
+.presentation-sparkle{font-size:clamp(24px,3vw,45px);color:#ffe4a6;text-shadow:0 0 18px #ffd78b;margin-bottom:5px}
+.presentation-heading .presentation-merry{font-family:MerryVN,Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(52px,5vw,94px);line-height:1.03;color:#fff0b8;letter-spacing:-.01em;margin:0;text-shadow:0 0 22px #d8974688,0 4px 4px #51050e}
+.presentation-christmas,.presentation-year{display:block}.presentation-christmas{font-size:.78em}.presentation-year{font-size:.66em;color:#f6d58d;margin-top:1px}
+.presentation-rule{display:flex;align-items:center;justify-content:center;gap:11px;margin:18px auto 7px;width:76%;color:#f8d993}
+.presentation-rule span{height:1px;background:linear-gradient(90deg,transparent,#f8d993aa);flex:1}.presentation-rule span:last-child{transform:scaleX(-1)}
+.presentation-heading .presentation-name{font-family:MerryVN,Georgia,serif;font-style:normal;font-size:clamp(34px,3.7vw,67px);line-height:1.18;color:#ffe6ad;letter-spacing:0;margin:0}
+.presentation-card{max-height:calc(100svh - 70px);min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:14px 16px 13px;border:1px solid #f4cb8b65;border-radius:20px;background:linear-gradient(160deg,#5d080dba,#75121bde);box-shadow:0 12px 48px #31020466,inset 0 0 45px #e6a84b14;color:#fff0da}
+.presentation-card-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#efd29a;font:400 11px/1.25 WishLora,Georgia,serif;letter-spacing:1.6px;margin-bottom:10px}
+.presentation-pause{color:#f9dda1;border:1px solid #f4cb8b52;background:#6a11166e;border-radius:50%;font:600 14px/1 system-ui,sans-serif;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;flex-shrink:0;opacity:.8}
+.presentation-pause:hover,.presentation-pause:focus-visible{opacity:1;background:#8b2026}
+.presentation-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;gap:12px}
+.presentation-photo{flex:0 0 auto;margin:0 auto;width:min(100%,260px);height:clamp(100px,25svh,220px);border:5px solid #f6dfbd;border-radius:10px;background:#431016;box-shadow:0 7px 20px #24030680;overflow:hidden;display:grid;place-items:center;padding:0}
+.presentation-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.presentation-scroll{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#e7b97580 transparent;padding:0 3px 3px;text-align:center;overscroll-behavior:contain}
+.presentation-lang{font:400 10px/1.4 WishLora,Georgia,serif;letter-spacing:1.6px;color:#e9c98d}
+.presentation-slide .presentation-scroll h3{font:700 clamp(19px,1.5vw,25px)/1.25 WishLora,Georgia,serif;color:#f9d78f;margin:4px 0 6px}
+.presentation-slide .presentation-scroll p{font:400 clamp(14px,1.04vw,18px)/1.6 WishLora,Georgia,serif;white-space:pre-line;overflow-wrap:break-word;letter-spacing:0;color:#fff1de;margin:0}
+.presentation-divider{display:flex;align-items:center;gap:9px;justify-content:center;color:#efc67f;margin:10px 0 9px;font-size:13px}
+.presentation-divider:before,.presentation-divider:after{content:'';height:1px;background:#f3ce8852;flex:1}
+.presentation-progress{height:3px;background:#f6d38d24;border-radius:4px;overflow:hidden;margin-top:11px;flex:0 0 auto}
+.presentation-progress>div{height:100%;width:100%;background:linear-gradient(90deg,#e7a554,#ffe9b1);border-radius:4px;transform-origin:left;transform:scaleX(0)}
+.slide-enter{animation:slideAppear .55s ease both}@keyframes slideAppear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:1050px) and (orientation:landscape){
+ .clean-view .tree-main{padding:13px 17px 20px;gap:9px;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.15fr)}
+ .presentation-heading .presentation-merry{font-size:clamp(34px,5vw,60px)}.presentation-heading .presentation-name{font-size:clamp(23px,3.5vw,44px)}
+ .presentation-card{padding:9px 10px;max-height:calc(100svh - 36px)}.presentation-photo{height:clamp(70px,22svh,150px);border-width:3px}.presentation-card-top{margin-bottom:7px}.presentation-body{gap:8px}
+ .presentation-slide .presentation-scroll h3{font-size:18px}.presentation-slide .presentation-scroll p{font-size:13px;line-height:1.5}
+}
+@media(max-width:850px) and (orientation:portrait){
+ .clean-view .tree-main{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,.95fr) minmax(0,1fr);gap:3px;padding:8px 12px 13px;height:100svh;min-height:100svh}
+ .clean-view .presentation-heading{grid-column:1;grid-row:1;align-self:start}
+ .presentation-sparkle,.presentation-rule{display:none}
+ .presentation-heading .presentation-merry{font-size:clamp(28px,8.3vw,44px);line-height:1.1}
+ .presentation-christmas,.presentation-year{display:inline;font-size:.83em;margin-left:5px}
+ .presentation-heading .presentation-name{font-size:clamp(23px,6.6vw,35px);line-height:1.15;margin-top:2px}
+ .clean-view .tree-main .tree-area{grid-column:1;grid-row:2;height:100%;width:auto;max-width:100%;min-width:0;max-height:100%;aspect-ratio:.79}
+ .clean-view .presentation-slide{grid-column:1;grid-row:3;align-self:stretch;max-width:540px;max-height:100%;width:100%;display:flex;min-height:0;padding-bottom:5px}
+ .presentation-card{padding:8px 10px;flex:1;min-height:0;max-height:100%;border-radius:14px}
+ .presentation-card-top{font-size:10px;margin-bottom:6px;letter-spacing:1px}
+ .presentation-pause{width:28px;height:28px;font-size:12px}
+ .presentation-body{display:grid;grid-template-columns:minmax(82px,34%) minmax(0,1fr);gap:9px;align-items:start;min-height:0;overflow:hidden;flex:1}
+ .presentation-photo{width:100%;height:auto;aspect-ratio:3/4;max-height:100%;border-width:3px;border-radius:7px;align-self:start}
+ .presentation-scroll{max-height:100%;height:100%;text-align:left;padding-right:3px}
+ .presentation-slide .presentation-scroll h3{font-size:17px;margin:3px 0 4px}.presentation-slide .presentation-scroll p{font-size:13px;line-height:1.55}
+ .presentation-lang{font-size:9px;letter-spacing:1px}.presentation-divider{margin:8px 0}
+ .presentation-progress{margin-top:7px}.clean-view .ambience-controls{right:5px;bottom:5px;z-index:30}.clean-view .eye-toggle{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.slide-enter{animation:none}}
