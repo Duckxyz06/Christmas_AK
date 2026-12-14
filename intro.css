@@ -23,7 +23,6 @@ html.intro-lock .festive-frame,html.intro-lock .christmas-header,html.intro-lock
 #giftSparks i{position:absolute;left:50%;top:44%;width:7px;height:7px;border-radius:50%;background:#fff3b8;box-shadow:0 0 10px 3px #ffd57e;opacity:0;pointer-events:none}
 .opening #giftSparks i{animation:spark 2.4s ease-out calc(var(--i)*60ms + 300ms) forwards}
 @keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
-@media(prefers-reduced-motion:reduce){.gift-btn,.gift-hint{animation:none}#giftLid,#giftGlow{transition-duration:.01s}}
 
 /* ---- Hiệu ứng mở hộp v2: rung -> nắp bật -> tia sáng, sóng, confetti ---- */
 @keyframes giftShake{0%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(-4px) rotate(-3.5deg)}25%{transform:translateY(0) rotate(3.5deg)}38%{transform:translateY(-6px) rotate(-4.5deg)}52%{transform:translateY(0) rotate(4.5deg)}66%{transform:translateY(-3px) rotate(-3deg)}80%{transform:translateY(0) rotate(2deg)}}
@@ -42,4 +41,3 @@ html.intro-lock .festive-frame,html.intro-lock .christmas-header,html.intro-lock
 .opening #giftRing2{animation:ring 2.3s ease-out .5s forwards;border-width:2px}
 @keyframes ring{0%{opacity:.95;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(5.5)}}
 #giftConfetti{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.shake .gift-btn,.opening .gift-btn svg,#giftRays{animation:none!important}}
