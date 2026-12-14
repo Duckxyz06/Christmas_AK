@@ -130,7 +130,7 @@ const presentation=$('presentationSlide'),presentationHeading=$('presentationHea
 let slideActive=false,slidePaused=false,slideIdx=0,slideElapsed=0,slideDuration=0,slideLast=0,slideRaf=0,slideManualScroll=false;
 const slideCard=$('slideCard'),slideIndicator=$('swipeIndicator');
 const swipeReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let swipeDrag=null,swipeAnimating=false,swipeAnim=null,swipeEpoch=0;
+let swipeDrag=null,swipeAnimating=false,swipeAnim=null,swipeEpoch=0,swipeVel=0,swipeCur={x:0,y:0,r:0,s:1,o:1};
 const wordCount=text=>String(text).trim().split(/\s+/u).filter(Boolean).length;
 // Separate reading rates for Vietnamese and English plus time to view the photo.
 function readingDuration(wish){return Math.max(12000,Math.ceil(6000+1000*(wordCount(wish[1])/3.8+wordCount(wish[3])/3.3)))}
@@ -173,35 +173,49 @@ function stopPresentation(){
 }
 // Swipe cards are custom to the Christmas design; the same transition is used by auto-play.
 function clearSwipeStyle(){
+ swipeCur={x:0,y:0,r:0,s:1,o:1};
  if(!slideCard)return;slideCard.classList.remove('is-dragging');slideCard.style.removeProperty('transform');slideCard.style.removeProperty('opacity');
  if(slideIndicator){slideIndicator.style.opacity='0';slideIndicator.textContent=''}
 }
 function resetSwipe(){swipeEpoch++;swipeAnim?.cancel();swipeAnim=null;swipeDrag=null;swipeAnimating=false;clearSwipeStyle()}
-async function runCardAnimation(to,opacity,duration,easing){
- if(!slideCard)return;
- const from=getComputedStyle(slideCard);
- if(swipeReduced||!slideCard.animate){slideCard.style.transform=to;slideCard.style.opacity=String(opacity);return}
- const anim=slideCard.animate([{transform:from.transform,opacity:from.opacity},{transform:to,opacity}],{duration,easing,fill:'forwards'});
+const tfStr=c=>'translate3d('+c.x+'px,'+c.y+'px,0) rotate('+c.r+'deg) scale('+c.s+')';
+function applyCur(){slideCard.style.transform=tfStr(swipeCur);slideCard.style.opacity=String(swipeCur.o)}
+// Mọi trạng thái đều dùng cùng một dạng transform nên trình duyệt nội suy mượt, không xoay/giật lạ.
+async function runCardAnimation(to,duration,easing,fadeAt){
+ if(!slideCard)return;const from={...swipeCur};
+ if(swipeReduced||!slideCard.animate||duration<=0){swipeCur={...to};applyCur();return}
+ const frames=[{transform:tfStr(from),opacity:from.o}];
+ if(fadeAt!=null)frames.push({transform:tfStr({x:from.x+(to.x-from.x)*fadeAt,y:from.y+(to.y-from.y)*fadeAt,r:from.r+(to.r-from.r)*fadeAt,s:from.s+(to.s-from.s)*fadeAt}),opacity:Math.max(to.o,Math.min(from.o,.9)),offset:fadeAt});
+ frames.push({transform:tfStr(to),opacity:to.o});
+ const anim=slideCard.animate(frames,{duration,easing,fill:'forwards'});
  swipeAnim=anim;try{await anim.finished}catch{return}
- if(swipeAnim===anim){slideCard.style.transform=to;slideCard.style.opacity=String(opacity);anim.cancel();swipeAnim=null}
+ if(swipeAnim===anim){swipeCur={...to};applyCur();anim.cancel();swipeAnim=null}
 }
 async function changeSlide(direction){
  if(!slideActive||swipeAnimating)return;
  if(!slideCard){renderSlide(slideIdx+direction);return}
  swipeAnimating=true;swipeDrag=null;slideLast=0;const epoch=++swipeEpoch;
  if(slideIndicator)slideIndicator.style.opacity='0';
- const dist=Math.max(slideCard.offsetWidth*1.35,240),side=direction>0?-1:1;
- await runCardAnimation('translate3d('+(side*dist)+'px,-12px,0) rotate('+(side*13)+'deg)',0,swipeReduced?0:245,'cubic-bezier(.4,0,.8,.4)');
+ const side=direction>0?-1:1,dist=Math.max(slideCard.offsetWidth*1.3,260);
+ // Vuốt nhanh thì bay ra nhanh, tiếp nối đúng vận tốc của tay (không "khựng" lúc thả).
+ const fromDrag=Math.abs(swipeCur.x)>4,remain=Math.max(80,dist-Math.abs(swipeCur.x));
+ const dur=swipeReduced?0:fromDrag?Math.round(Math.max(170,Math.min(300,remain/Math.max(.9,swipeVel*1.1)))):300;
+ const prevPic=memories[((slideIdx+direction)%memories.length+memories.length)%memories.length];
+ // Tải sẵn ảnh kế tiếp để thẻ mới hiện ra đã có ảnh.
+ const pre=new Image();pre.src=prevPic.src;const decoded=pre.decode?pre.decode().catch(()=>{}):Promise.resolve();
+ await runCardAnimation({x:side*dist,y:-8,r:side*11,s:1,o:0},dur,'cubic-bezier(.2,.65,.3,1)',.55);
  if(!slideActive||epoch!==swipeEpoch)return;
  renderSlide(slideIdx+direction,false);
- slideCard.style.transform='translate3d('+(-side*42)+'px,8px,0) scale(.97)';slideCard.style.opacity='0';
- await runCardAnimation('translate3d(0,0,0) rotate(0deg) scale(1)',1,swipeReduced?0:290,'cubic-bezier(.17,.72,.3,1)');
+ await Promise.race([decoded,new Promise(r=>setTimeout(r,250))]);
+ if(!slideActive||epoch!==swipeEpoch)return;
+ swipeCur={x:-side*70,y:10,r:0,s:.94,o:0};applyCur();
+ await runCardAnimation({x:0,y:0,r:0,s:1,o:1},swipeReduced?0:380,'cubic-bezier(.18,.82,.25,1)');
  if(epoch===swipeEpoch){clearSwipeStyle();swipeAnimating=false;slideLast=0}
 }
 async function snapBack(){
  if(!slideCard||!slideActive)return;swipeAnimating=true;const epoch=++swipeEpoch;
  if(slideIndicator)slideIndicator.style.opacity='0';
- await runCardAnimation('translate3d(0,0,0) rotate(0deg)',1,swipeReduced?0:190,'ease-out');
+ await runCardAnimation({x:0,y:0,r:0,s:1,o:1},swipeReduced?0:260,'cubic-bezier(.2,.9,.3,1.15)');
  if(epoch===swipeEpoch){clearSwipeStyle();swipeAnimating=false;slideLast=0}
 }
 if(slideCard){
@@ -214,17 +228,24 @@ if(slideCard){
   const dx=e.clientX-d.x,dy=e.clientY-d.y;
   if(!d.moved&&!d.scrolling){
    if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)*1.1){d.scrolling=true;if(d.fromText)slideManualScroll=true;return}
-   if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)*1.15){d.moved=true;slideCard.classList.add('is-dragging');slideCard.setPointerCapture(e.pointerId)}
+   if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)*1.15){d.moved=true;d.ox=dx;d.oy=dy;slideCard.classList.add('is-dragging');try{slideCard.setPointerCapture(e.pointerId)}catch{}}
   }
   if(!d.moved)return;
-  e.preventDefault();d.dx=dx;slideCard.style.transform='translate3d('+dx+'px,'+(dy*.16)+'px,0) rotate('+Math.max(-14,Math.min(14,dx/12))+'deg)';slideCard.style.opacity=String(Math.max(.56,1-Math.abs(dx)/700));
-  if(slideIndicator){slideIndicator.textContent=dx<0?'TIẾP THEO':'TRƯỚC ĐÓ';slideIndicator.dataset.direction=dx<0?'next':'prev';slideIndicator.style.opacity=String(Math.min(1,Math.abs(dx)/90))}
+  e.preventDefault();
+  // Bỏ phần ngưỡng 9px ban đầu để thẻ không "nhảy" một đoạn khi bắt đầu kéo; gom theo từng khung hình.
+  const mdx=dx-d.ox,mdy=dy-d.oy;d.dx=mdx;d.lastX=mdx;d.lastY=mdy;
+  const now=performance.now();if(d.pt!=null&&now>d.pt)d.v=d.v==null?(mdx-d.px)/(now-d.pt):d.v*.6+.4*((mdx-d.px)/(now-d.pt));d.pt=now;d.px=mdx;
+  if(!d.raf)d.raf=requestAnimationFrame(()=>{d.raf=0;if(swipeDrag!==d)return;
+   swipeCur={x:Math.round(d.lastX*10)/10,y:Math.round(d.lastY*.16*10)/10,r:Math.round(Math.max(-14,Math.min(14,d.lastX/12))*100)/100,s:1,o:Math.max(.56,1-Math.abs(d.lastX)/700)};applyCur();
+   if(slideIndicator){slideIndicator.textContent=d.lastX<0?'TIẾP THEO':'TRƯỚC ĐÓ';slideIndicator.dataset.direction=d.lastX<0?'next':'prev';slideIndicator.style.opacity=String(Math.min(1,Math.abs(d.lastX)/90))}});
  });
- function finishSwipe(e,cancelled=false){
-  const d=swipeDrag;if(!d||d.id!==e.pointerId)return;swipeDrag=null;
+function finishSwipe(e,cancelled=false){
+  const d=swipeDrag;if(!d||d.id!==e.pointerId)return;swipeDrag=null;if(d.raf){cancelAnimationFrame(d.raf);d.raf=0}
   slideCard.classList.remove('is-dragging');if(!d.moved){clearSwipeStyle();return}
-  const threshold=Math.max(65,Math.min(110,slideCard.offsetWidth*.24)),speed=Math.abs(d.dx)/Math.max(1,performance.now()-d.t);
-  if(!cancelled&&(Math.abs(d.dx)>threshold||(Math.abs(d.dx)>35&&speed>.55)))changeSlide(d.dx<0?1:-1);
+  if(d.lastX!=null){swipeCur={x:d.lastX,y:d.lastY*.16,r:Math.max(-14,Math.min(14,d.lastX/12)),s:1,o:Math.max(.56,1-Math.abs(d.lastX)/700)};applyCur()}
+  const threshold=Math.max(60,Math.min(100,slideCard.offsetWidth*.2)),speed=Math.abs(d.dx)/Math.max(1,performance.now()-d.t);
+  swipeVel=Math.abs(d.v||speed);
+  if(!cancelled&&(Math.abs(d.dx)>threshold||(Math.abs(d.dx)>30&&speed>.45)))changeSlide(d.dx<0?1:-1);
   else snapBack();
  }
  slideCard.addEventListener('pointerup',e=>finishSwipe(e));

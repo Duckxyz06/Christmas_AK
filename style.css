@@ -157,3 +157,6 @@ body .eye-toggle,body.clean-view .eye-toggle{display:inline-flex!important;align
 body .eye-toggle:hover,body .eye-toggle:focus-visible{background:#8a1a22!important}
 body.clean-view .eye-toggle{opacity:.75!important}
 @media(max-width:760px){body .eye-toggle,body.clean-view .eye-toggle{min-height:42px}}
+
+.presentation-card{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)}
+.presentation-card.is-dragging{transition:none!important}
