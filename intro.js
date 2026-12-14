@@ -13,17 +13,17 @@
     const x=c.getContext('2d');x.scale(dpr,dpr);
     const cols=['#ffd36a','#ffe9a8','#e8312b','#ff6b5f','#2e9d62','#ffffff','#f4b942'];
     const ox=r.left+r.width/2,oy=r.top+r.height*.3,N=innerWidth<600?90:150;
-    const ps=Array.from({length:N},()=>{const a=-Math.PI/2+(Math.random()-.5)*1.6,v=9+Math.random()*13;
+    const ps=Array.from({length:N},()=>{const a=-Math.PI/2+(Math.random()-.5)*1.6,v=7+Math.random()*10;
       return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*7,h:3+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-.5)*.4,col:cols[Math.random()*cols.length|0],t:Math.random()*6,round:Math.random()<.25}});
     const t0=performance.now();let last=t0;
     (function frame(now){
       const dt=Math.min((now-last)/16.7,2.5);last=now;x.clearRect(0,0,innerWidth,innerHeight);let alive=0;
-      for(const p of ps){p.vx*=.985;p.vy=p.vy*.985+.38*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.t+=.15*dt;
+      for(const p of ps){p.vx*=.985;p.vy=p.vy*.985+.2*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.t+=.15*dt;
         if(p.y>innerHeight+20)continue;alive++;
-        x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.col;x.globalAlpha=Math.min(1,(5200-(now-t0))/800);
+        x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.col;x.globalAlpha=Math.min(1,(8500-(now-t0))/800);
         if(p.round){x.beginPath();x.arc(0,0,p.w/2.4,0,6.3);x.fill()}else x.fillRect(-p.w/2,-p.h/2*Math.cos(p.t),p.w,p.h*Math.cos(p.t));
         x.restore()}
-      if(alive&&now-t0<5200)requestAnimationFrame(frame);else c.remove();
+      if(alive&&now-t0<8500)requestAnimationFrame(frame);else c.remove();
     })(t0);
   }
   let opened=false;
@@ -36,8 +36,8 @@
     const m=document.getElementById('musicToggle'),au=document.getElementById('christmasMusic');
     if(m&&au&&au.paused&&m.getAttribute('aria-pressed')!=='true'&&localStorage.getItem('christmas-music')!=='false'){try{au.play().catch(()=>{})}catch(e){}}
     if(reduce){intro.classList.add('opening');reveal();return}
-    setTimeout(()=>{intro.classList.remove('shake');intro.classList.add('opening');confetti()},650);
-    setTimeout(()=>intro.classList.add('flash'),1900);
-    setTimeout(reveal,2700);
+    setTimeout(()=>{intro.classList.remove('shake');intro.classList.add('opening');confetti()},1100);
+    setTimeout(()=>intro.classList.add('flash'),4300);
+    setTimeout(reveal,5400);
   });
 })();
