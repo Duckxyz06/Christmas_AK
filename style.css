@@ -62,3 +62,7 @@ body .eye-toggle:hover,body .eye-toggle:focus-visible{opacity:1;background:#630e
 
 /* Compatibility with a previous cached HTML document: never show the removed gift elements. */
 #giftStill,#giftCanvas,.gift-boxes,.gift-spin-canvas,img[src*="gift-boxes.webp"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* Warm red and champagne light halos, synced to the 3D bulb positions. */
+#bulbGlow{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;z-index:1;mix-blend-mode:screen;animation:bulbBreath 2.7s ease-in-out infinite alternate}
+@keyframes bulbBreath{from{opacity:.72}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#bulbGlow{animation:none;opacity:.92}}

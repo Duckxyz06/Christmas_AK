@@ -32,7 +32,7 @@
   if(auto&&!drag&&!document.getElementById('viewer').open){targetAngle+=dt*.00040;dirty=true}
   const delta=targetAngle-angle;
   if(Math.abs(delta)>.0001){angle+=delta*(reduce?1:1-Math.exp(-dt/46));if(Math.abs(targetAngle-angle)<.0001)angle=targetAngle;dirty=true}
-  if(dirty){dirty=false;if(ready){if(mode==="webgl")draw();else showSprite();place()}}
+  if(dirty){dirty=false;if(ready){if(mode==="webgl"){draw();drawBulbGlows()}else showSprite();place()}}
   if(auto||Math.abs(targetAngle-angle)>.0001)raf=requestAnimationFrame(frame);else last=0;
  }
  function rotateBy(d){targetAngle+=d;request()}
@@ -65,14 +65,14 @@
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  }
  function startSprites(){
-  mode='sprites';canvas.style.display='none';fallback.style.display='';loading.textContent='Đang thắp sáng cây thông…';loading.hidden=false;
+  mode='sprites';document.getElementById('bulbGlow').style.display='none';canvas.style.display='none';fallback.style.display='';loading.textContent='Đang thắp sáng cây thông…';loading.hidden=false;
   spriteCanvas.width=400;spriteCanvas.height=506;spriteCanvas.className='sprite-canvas';spriteCanvas.setAttribute('aria-hidden','true');spriteCtx=spriteCanvas.getContext('2d',{alpha:true});if(!spriteCtx)return;
   if(!spriteCanvas.isConnected)stage.insertBefore(spriteCanvas,document.getElementById('star'));
   const order=[...Array.from({length:16},(_,i)=>i*4),...Array.from({length:64},(_,i)=>i).filter(i=>i%4!==0)];
   let index=0;
   function loadNext(){if(index>=order.length)return;const i=order[index++],im=new Image();spriteImages[i]=im;
    im.onload=()=>{if(i===0){fallback.style.display='none';ready=true;loading.hidden=true}lastBlend=-999;if(ready)request();loadNext()};
-   im.onerror=loadNext;im.src='assets/turntable/tree-'+String(i).padStart(2,'0')+'.webp';
+   im.onerror=loadNext;im.src='assets/turntable/tree-'+String(i).padStart(2,'0')+'.webp?v=lights';
   }
   for(let i=0;i<6;i++)loadNext();
  }
@@ -89,12 +89,32 @@
  function buffer(data,color,tex,shine,packed=false){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return {b,count:data.length/8,color,tex,shine,packed}}
  // Decorative baubles follow the same 3D rotation as the original model.
  function sphere(rows,cols,x,y,z,r,list){const pt=(i,j)=>{const a=i/rows*Math.PI,b=j/cols*2*Math.PI;const n=[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)];return [x+n[0]*r,y+n[1]*r,z+n[2]*r,...n,0,0]};for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){list.push(...pt(i,j),...pt(i+1,j),...pt(i,j+1),...pt(i,j+1),...pt(i+1,j),...pt(i+1,j+1))}}
- const red=[],gold=[],lights=[],wood=[];
- for(let i=0;i<42;i++){let y=.27+i/41*1.62,a=i*2.39996,r=.77*(1-y/2.24)+.07;let x=Math.sin(a)*r,z=Math.cos(a)*r;sphere(8,12,x,y,z,.031+(i%4)*.005,i%2?red:gold)}
- for(let i=0;i<85;i++){let y=.28+i/84*1.75,a=i*2.39996+.8,r=.78*(1-y/2.26)+.085;sphere(5,7,Math.sin(a)*r,y,Math.cos(a)*r,.012,lights)}
+ const red=[],gold=[],lights=[],wood=[],bulbPositions=[];
+ for(let i=0;i<42;i++){let y=.27+i/41*1.62,a=i*2.39996,r=.77*(1-y/2.24)+.07;let x=Math.sin(a)*r,z=Math.cos(a)*r;const size=.031+(i%4)*.005;sphere(8,12,x,y,z,size,i%2?red:gold);bulbPositions.push({a,y,r,size,type:i%2?"red":"gold"})}
+ for(let i=0;i<85;i++){let y=.28+i/84*1.75,a=i*2.39996+.8,r=.78*(1-y/2.26)+.085;sphere(5,7,Math.sin(a)*r,y,Math.cos(a)*r,.012,lights);bulbPositions.push({a,y,r,size:.012,type:"light"})}
  function cube(x,y,z,wx,hy,dz,list){let p=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];for(let [ids,n] of [[[0,1,2,3],[0,0,-1]],[[4,7,6,5],[0,0,1]],[[0,4,5,1],[0,-1,0]],[[3,2,6,7],[0,1,0]],[[0,3,7,4],[-1,0,0]],[[1,5,6,2],[1,0,0]]])for(let i of [0,1,2,0,2,3]){let v=p[ids[i]];list.push(x+v[0]*wx,y+v[1]*hy,z+v[2]*dz,...n,0,0)}}
  cube(0,.025,0,.27,.025,.055,wood);cube(0,.025,0,.055,.025,.27,wood);
  let meshes=[];
+ // Draw soft glow at the actual spherical decoration locations in the same projection.
+ const glowCanvas=document.getElementById('bulbGlow'),glowContext=glowCanvas.getContext('2d',{alpha:true});
+ function drawBulbGlows(){
+  if(!glowContext)return;const W=stage.clientWidth,H=stage.clientHeight,pixel=Math.min(devicePixelRatio||1,1.6),k=H/2.55;
+  const cw=Math.round(W*pixel),ch=Math.round(H*pixel);if(glowCanvas.width!==cw||glowCanvas.height!==ch){glowCanvas.width=cw;glowCanvas.height=ch}
+  glowCanvas.style.display='block';glowContext.setTransform(pixel,0,0,pixel,0,0);glowContext.clearRect(0,0,W,H);glowContext.globalCompositeOperation='lighter';
+  for(const b of bulbPositions){
+   const phi=b.a+angle,front=Math.cos(phi);if(front<.03)continue;
+   const x=W/2+Math.sin(phi)*b.r*k,z=front*b.r,y=H/2-(b.y-1.11-z*.065)*k;
+   const radius=Math.max(3.5,b.size*k*(b.type==="light"?4.6:2.9));
+   const opacity=Math.min(1,front/.24);const colors=b.type==="red"?['255,178,104','255,67,30']:b.type==="gold"?['255,248,179','255,190,60']:['255,255,225','255,205,94'];
+   const g=glowContext.createRadialGradient(x,y,0,x,y,radius);
+   g.addColorStop(0,'rgba('+colors[0]+','+(b.type==="light"?.94:.65)*opacity+')');
+   g.addColorStop(.24,'rgba('+colors[0]+','+.48*opacity+')');
+   g.addColorStop(.55,'rgba('+colors[1]+','+.19*opacity+')');
+   g.addColorStop(1,'rgba('+colors[1]+',0)');
+   glowContext.fillStyle=g;glowContext.fillRect(x-radius,y-radius,radius*2,radius*2)
+  }
+  glowContext.globalCompositeOperation='source-over';
+ }
  function draw(){
   const w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(devicePixelRatio||1,1.6);
   const cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
