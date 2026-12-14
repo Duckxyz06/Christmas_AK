@@ -6,6 +6,8 @@
   for(let i=0;i<28;i++){const s=document.createElement('i'),a=i/28*Math.PI*2,r=120+Math.random()*130;
     s.style.cssText=`--i:${i};--x:${Math.cos(a)*r|0}px;--y:${Math.sin(a)*r-60|0}px`;sparks.appendChild(s)}
   // Âm thanh hiệu ứng tạo bằng WebAudio (không cần file): rung, bật nắp, chuông lấp lánh, whoosh
+  // File âm thanh chính do người dùng cung cấp, tải sẵn để phát đúng lúc bấm.
+  const giftSfx=new Audio('assets/gift-open-sfx.mp3?v=1');giftSfx.preload='auto';giftSfx.volume=1;
   let ac=null,mix=null;
   function sfxOn(){try{return localStorage.getItem('christmas-music')!=='false'}catch(e){return true}}
   function sfxInit(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();
@@ -20,12 +22,11 @@
     s.connect(f);f.connect(g);g.connect(mix);s.start(t);s.stop(t+dur+.1)}
   function bell(f,t,peak,dec){tone(f,t,peak,dec,'sine');tone(f*2.01,t,peak*.35,dec*.6,'sine');tone(f*3.99,t,peak*.12,dec*.35,'sine')}
   function sfxShake(){const t=ac.currentTime;for(let i=0;i<9;i++){const k=t+i*.12;noise(k,.07,.18+i*.03,500+i*120,300,3);tone(110+i*14,k,.07+i*.012,.09,'triangle')}
-    tone(180,t,.0001,.01);const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(520,t+1.05);
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(520,t+1.05);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+1);g.gain.exponentialRampToValueAtTime(.0001,t+1.12);o.connect(g);g.connect(mix);o.start(t);o.stop(t+1.2)}
   function sfxOpen(){const t=ac.currentTime;tone(420,t,.5,.28,'sine',90);noise(t,.22,.5,2500,600,.8);
-    [1046.5,1318.5,1568,2093,2637,3136].forEach((f,i)=>bell(f,t+.08+i*.09,.16,1.6));
-    for(let i=0;i<16;i++)bell(2000+Math.random()*2800,t+.5+Math.random()*2.6,.04+Math.random()*.04,.5)}
-  function sfxWhoosh(){const t=ac.currentTime;noise(t,1.3,.55,250,5200,.7);tone(392,t+.9,.12,1.2,'sine');tone(523.25,t+.95,.1,1.2,'sine');tone(784,t+1,.09,1.3,'sine')}
+  }
+  function sfxWhoosh(){const t=ac.currentTime;noise(t,1.3,.4,250,5200,.7)}
   // Confetti vàng-đỏ-xanh bắn lên từ miệng hộp, rơi xuống cả trên trang web
   function confetti(){
     const r=btn.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');
@@ -52,10 +53,12 @@
   btn.addEventListener('click',()=>{
     if(opened)return;opened=true;btn.setAttribute('aria-expanded','true');btn.disabled=true;
     intro.classList.add('shake');
-    const sound=sfxOn();if(sound){sfxInit();if(ac)sfxShake()}
+    const sound=sfxOn();if(sound){try{giftSfx.currentTime=0;giftSfx.play().catch(()=>{})}catch(e){}sfxInit();if(ac)sfxShake()}
     // Phát nhạc ngay trong cú bấm (trình duyệt cho phép vì là thao tác người dùng)
     const m=document.getElementById('musicToggle'),au=document.getElementById('christmasMusic');
     if(m&&au&&au.paused&&m.getAttribute('aria-pressed')!=='true'&&localStorage.getItem('christmas-music')!=='false'){try{au.play().catch(()=>{})}catch(e){}}
+    // Hạ nhỏ nhạc nền trong lúc phát sfx mở quà, tăng dần lại khi web hiện ra
+    const fullVol=.42;if(au&&sound){au.volume=.07;setTimeout(()=>{const t0=performance.now();(function up(){const k=Math.min(1,(performance.now()-t0)/1400);au.volume=.07+(fullVol-.07)*k;if(k<1)requestAnimationFrame(up)})()},4300)}
     setTimeout(()=>{intro.classList.remove('shake');intro.classList.add('opening');confetti();if(sound&&ac)sfxOpen()},1100);
     setTimeout(()=>{intro.classList.add('flash');if(sound&&ac)sfxWhoosh()},4300);
     setTimeout(reveal,5400);
