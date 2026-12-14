@@ -242,7 +242,7 @@ if($('slideNext'))$('slideNext').onclick=()=>changeSlide(1);
 if($('slidePause'))$('slidePause').onclick=()=>{slidePaused=!slidePaused;slideLast=0;updatePause()};
 if($('slideScroll'))$('slideScroll').addEventListener('wheel',()=>{slideManualScroll=true},{passive:true});
 function setCleanView(on){
- document.body.classList.toggle('clean-view',on);eyeToggle.setAttribute('aria-pressed',String(on));eyeToggle.setAttribute('aria-label',on?'Hiện giao diện':'Trình chiếu tự động');eyeToggle.title=on?'Hiện giao diện':'Trình chiếu tự động';
+ document.body.classList.toggle('clean-view',on);eyeToggle.setAttribute('aria-pressed',String(on));eyeToggle.setAttribute('aria-label',on?'Thoát trình chiếu':'Trình chiếu tự động');eyeToggle.title=on?'Hiện giao diện':'Trình chiếu tự động';$('eyeIcon').textContent=on?'✕':'▶';$('eyeLabel').textContent=on?'Thoát trình chiếu':'Trình chiếu';
  if(on)startPresentation();else stopPresentation();
 }
 eyeToggle.onclick=()=>setCleanView(!document.body.classList.contains('clean-view'));

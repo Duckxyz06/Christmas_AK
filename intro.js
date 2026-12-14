@@ -5,6 +5,27 @@
   const btn=document.getElementById('giftBtn'),sparks=document.getElementById('giftSparks');
   for(let i=0;i<28;i++){const s=document.createElement('i'),a=i/28*Math.PI*2,r=120+Math.random()*130;
     s.style.cssText=`--i:${i};--x:${Math.cos(a)*r|0}px;--y:${Math.sin(a)*r-60|0}px`;sparks.appendChild(s)}
+  // Âm thanh hiệu ứng tạo bằng WebAudio (không cần file): rung, bật nắp, chuông lấp lánh, whoosh
+  let ac=null,mix=null;
+  function sfxOn(){try{return localStorage.getItem('christmas-music')!=='false'}catch(e){return true}}
+  function sfxInit(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();
+    mix=ac.createGain();mix.gain.value=.55;mix.connect(ac.destination);if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
+  function noiseBuf(d){const n=ac.sampleRate*d,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;return b}
+  function env(g,t,a,peak,dec){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)}
+  function tone(f,t,peak,dec,type,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+    if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dec*.8);env(g,t,.008,peak,dec);o.connect(g);g.connect(mix);o.start(t);o.stop(t+dec+.05)}
+  function noise(t,dur,peak,f1,f2,q){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf(dur+.1);
+    f.type='bandpass';f.Q.value=q||1;f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2||f1,t+dur);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);g.connect(mix);s.start(t);s.stop(t+dur+.1)}
+  function bell(f,t,peak,dec){tone(f,t,peak,dec,'sine');tone(f*2.01,t,peak*.35,dec*.6,'sine');tone(f*3.99,t,peak*.12,dec*.35,'sine')}
+  function sfxShake(){const t=ac.currentTime;for(let i=0;i<9;i++){const k=t+i*.12;noise(k,.07,.18+i*.03,500+i*120,300,3);tone(110+i*14,k,.07+i*.012,.09,'triangle')}
+    tone(180,t,.0001,.01);const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(520,t+1.05);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+1);g.gain.exponentialRampToValueAtTime(.0001,t+1.12);o.connect(g);g.connect(mix);o.start(t);o.stop(t+1.2)}
+  function sfxOpen(){const t=ac.currentTime;tone(420,t,.5,.28,'sine',90);noise(t,.22,.5,2500,600,.8);
+    [1046.5,1318.5,1568,2093,2637,3136].forEach((f,i)=>bell(f,t+.08+i*.09,.16,1.6));
+    for(let i=0;i<16;i++)bell(2000+Math.random()*2800,t+.5+Math.random()*2.6,.04+Math.random()*.04,.5)}
+  function sfxWhoosh(){const t=ac.currentTime;noise(t,1.3,.55,250,5200,.7);tone(392,t+.9,.12,1.2,'sine');tone(523.25,t+.95,.1,1.2,'sine');tone(784,t+1,.09,1.3,'sine')}
   // Confetti vàng-đỏ-xanh bắn lên từ miệng hộp, rơi xuống cả trên trang web
   function confetti(){
     const r=btn.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');
@@ -31,11 +52,12 @@
   btn.addEventListener('click',()=>{
     if(opened)return;opened=true;btn.setAttribute('aria-expanded','true');btn.disabled=true;
     intro.classList.add('shake');
+    const sound=sfxOn();if(sound){sfxInit();if(ac)sfxShake()}
     // Phát nhạc ngay trong cú bấm (trình duyệt cho phép vì là thao tác người dùng)
     const m=document.getElementById('musicToggle'),au=document.getElementById('christmasMusic');
     if(m&&au&&au.paused&&m.getAttribute('aria-pressed')!=='true'&&localStorage.getItem('christmas-music')!=='false'){try{au.play().catch(()=>{})}catch(e){}}
-    setTimeout(()=>{intro.classList.remove('shake');intro.classList.add('opening');confetti()},1100);
-    setTimeout(()=>intro.classList.add('flash'),4300);
+    setTimeout(()=>{intro.classList.remove('shake');intro.classList.add('opening');confetti();if(sound&&ac)sfxOpen()},1100);
+    setTimeout(()=>{intro.classList.add('flash');if(sound&&ac)sfxWhoosh()},4300);
     setTimeout(reveal,5400);
   });
 })();
