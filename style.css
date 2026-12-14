@@ -136,3 +136,18 @@ body #viewer .nav{position:sticky;bottom:0;z-index:5;background:#720f16f5;paddin
  .presentation-progress{margin-top:7px}.clean-view .ambience-controls{right:5px;bottom:5px;z-index:30}.clean-view .eye-toggle{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){.slide-enter{animation:none}}
+/* Christmas card-deck presentation with horizontal swipe gestures. */
+.presentation-slide{isolation:isolate;perspective:1200px;touch-action:pan-y}
+.presentation-slide:before,.presentation-slide:after{content:'';pointer-events:none;position:absolute;border-radius:20px;border:1px solid #f0d19255;background:linear-gradient(145deg,#7a131a,#58080f);inset:5px 4px 4px;z-index:-1;box-shadow:0 9px 22px #36000650}
+.presentation-slide:before{transform:rotate(2deg) translate(6px,3px)}.presentation-slide:after{transform:rotate(-2deg) translate(-6px,3px)}
+.presentation-card{position:relative;z-index:1;transform-origin:50% 75%;will-change:transform,opacity;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:linear-gradient(160deg,#660d16f5,#77151ced)}
+.presentation-card.is-dragging{cursor:grabbing}
+.presentation-photo img{-webkit-user-drag:none;user-select:none}
+.presentation-scroll{touch-action:pan-y;cursor:inherit}
+.presentation-actions{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.presentation-actions .presentation-pause{font-size:14px}
+.presentation-actions #slidePrev,.presentation-actions #slideNext{font-size:22px;line-height:1}
+.swipe-hint{font:400 11px/1.25 WishLora,Georgia,serif;color:#e9c98d;text-align:center;margin:7px 0 0;letter-spacing:0;flex-shrink:0}
+.swipe-indicator{position:absolute;pointer-events:none;z-index:4;top:56px;left:50%;transform:translateX(-50%) rotate(-6deg);border:2px solid #f6d28c;border-radius:8px;color:#fff1ca;background:#61080bd9;padding:7px 12px;font:700 14px/1.25 WishLora,Georgia,serif;white-space:nowrap;letter-spacing:1px;opacity:0;box-shadow:0 5px 16px #0005}
+.swipe-indicator[data-direction="prev"]{transform:translateX(-50%) rotate(6deg)}
+@media(max-width:850px) and (orientation:portrait){.presentation-slide:before,.presentation-slide:after{border-radius:14px}.presentation-actions{gap:4px}.presentation-actions .presentation-pause{width:25px;height:25px}.swipe-hint{font-size:10px;margin-top:5px}}

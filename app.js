@@ -128,10 +128,13 @@ syncMusic();
 const eyeToggle=$('eyeToggle');
 const presentation=$('presentationSlide'),presentationHeading=$('presentationHeading');
 let slideActive=false,slidePaused=false,slideIdx=0,slideElapsed=0,slideDuration=0,slideLast=0,slideRaf=0,slideManualScroll=false;
+const slideCard=$('slideCard'),slideIndicator=$('swipeIndicator');
+const swipeReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let swipeDrag=null,swipeAnimating=false,swipeAnim=null,swipeEpoch=0;
 const wordCount=text=>String(text).trim().split(/\s+/u).filter(Boolean).length;
 // Separate reading rates for Vietnamese and English plus time to view the photo.
 function readingDuration(wish){return Math.max(12000,Math.ceil(6000+1000*(wordCount(wish[1])/3.8+wordCount(wish[3])/3.3)))}
-function renderSlide(index){
+function renderSlide(index,animateBody=true){
  if(!presentation)return;
  slideIdx=((index%memories.length)+memories.length)%memories.length;const item=memories[slideIdx],wish=wishes[slideIdx];
  $('slideCounter').textContent='KỶ NIỆM '+String(slideIdx+1).padStart(2,'0')+' / '+memories.length;
@@ -139,16 +142,16 @@ function renderSlide(index){
  $('slideTitleVi').textContent=wish[0];$('slideWishVi').textContent=wish[1];$('slideTitleEn').textContent=wish[2];$('slideWishEn').textContent=wish[3];
  slideElapsed=0;slideDuration=readingDuration(wish);slideManualScroll=false;$('slideScroll').scrollTop=0;
  $('slideProgress').style.transform='scaleX(0)';
- const body=$('slideBody');body.classList.remove('slide-enter');void body.offsetWidth;body.classList.add('slide-enter');
+ const body=$('slideBody');body.classList.remove('slide-enter');if(animateBody){void body.offsetWidth;body.classList.add('slide-enter')}
  // Preload the next photo for a smooth transition.
  const nextPic=new Image();nextPic.src=memories[(slideIdx+1)%memories.length].src;
 }
 function scheduleSlide(t){
  slideRaf=0;if(!slideActive)return;
  const dt=slideLast?Math.min(250,t-slideLast):0;slideLast=t;
- if(!slidePaused&&!document.hidden&&!$('viewer').open){
+ if(!slidePaused&&!swipeDrag&&!swipeAnimating&&!document.hidden&&!$('viewer').open){
   slideElapsed+=dt;
-  if(slideElapsed>=slideDuration)renderSlide(slideIdx+1);
+  if(slideElapsed>=slideDuration)changeSlide(1);
   const r=Math.min(1,slideElapsed/slideDuration);$('slideProgress').style.transform='scaleX('+r+')';
   const text=$('slideScroll');const overflow=Math.max(0,text.scrollHeight-text.clientHeight);
   if(!slideManualScroll&&overflow>2){const scrollRatio=Math.max(0,Math.min(1,(slideElapsed-2300)/Math.max(1,slideDuration-5200)));text.scrollTop=overflow*scrollRatio}
@@ -161,15 +164,83 @@ function updatePause(){
 }
 function startPresentation(){
  if(!presentation||!presentationHeading)return;
- presentation.hidden=false;presentationHeading.hidden=false;slideActive=true;slidePaused=false;slideLast=0;updatePause();renderSlide(0);
+ presentation.hidden=false;presentationHeading.hidden=false;resetSwipe();slideActive=true;slidePaused=false;slideLast=0;updatePause();renderSlide(0);
  if(slideRaf)cancelAnimationFrame(slideRaf);slideRaf=requestAnimationFrame(scheduleSlide);
 }
 function stopPresentation(){
- slideActive=false;slideLast=0;if(slideRaf)cancelAnimationFrame(slideRaf);slideRaf=0;
+ slideActive=false;resetSwipe();slideLast=0;if(slideRaf)cancelAnimationFrame(slideRaf);slideRaf=0;
  if(presentation)presentation.hidden=true;if(presentationHeading)presentationHeading.hidden=true;
 }
+// Swipe cards are custom to the Christmas design; the same transition is used by auto-play.
+function clearSwipeStyle(){
+ if(!slideCard)return;slideCard.classList.remove('is-dragging');slideCard.style.removeProperty('transform');slideCard.style.removeProperty('opacity');
+ if(slideIndicator){slideIndicator.style.opacity='0';slideIndicator.textContent=''}
+}
+function resetSwipe(){swipeEpoch++;swipeAnim?.cancel();swipeAnim=null;swipeDrag=null;swipeAnimating=false;clearSwipeStyle()}
+async function runCardAnimation(to,opacity,duration,easing){
+ if(!slideCard)return;
+ const from=getComputedStyle(slideCard);
+ if(swipeReduced||!slideCard.animate){slideCard.style.transform=to;slideCard.style.opacity=String(opacity);return}
+ const anim=slideCard.animate([{transform:from.transform,opacity:from.opacity},{transform:to,opacity}],{duration,easing,fill:'forwards'});
+ swipeAnim=anim;try{await anim.finished}catch{return}
+ if(swipeAnim===anim){slideCard.style.transform=to;slideCard.style.opacity=String(opacity);anim.cancel();swipeAnim=null}
+}
+async function changeSlide(direction){
+ if(!slideActive||swipeAnimating)return;
+ if(!slideCard){renderSlide(slideIdx+direction);return}
+ swipeAnimating=true;swipeDrag=null;slideLast=0;const epoch=++swipeEpoch;
+ if(slideIndicator)slideIndicator.style.opacity='0';
+ const dist=Math.max(slideCard.offsetWidth*1.35,240),side=direction>0?-1:1;
+ await runCardAnimation('translate3d('+(side*dist)+'px,-12px,0) rotate('+(side*13)+'deg)',0,swipeReduced?0:245,'cubic-bezier(.4,0,.8,.4)');
+ if(!slideActive||epoch!==swipeEpoch)return;
+ renderSlide(slideIdx+direction,false);
+ slideCard.style.transform='translate3d('+(-side*42)+'px,8px,0) scale(.97)';slideCard.style.opacity='0';
+ await runCardAnimation('translate3d(0,0,0) rotate(0deg) scale(1)',1,swipeReduced?0:290,'cubic-bezier(.17,.72,.3,1)');
+ if(epoch===swipeEpoch){clearSwipeStyle();swipeAnimating=false;slideLast=0}
+}
+async function snapBack(){
+ if(!slideCard||!slideActive)return;swipeAnimating=true;const epoch=++swipeEpoch;
+ if(slideIndicator)slideIndicator.style.opacity='0';
+ await runCardAnimation('translate3d(0,0,0) rotate(0deg)',1,swipeReduced?0:190,'ease-out');
+ if(epoch===swipeEpoch){clearSwipeStyle();swipeAnimating=false;slideLast=0}
+}
+if(slideCard){
+ slideCard.addEventListener('pointerdown',e=>{
+  if(!slideActive||swipeAnimating||e.target.closest('button')||(e.pointerType==='mouse'&&e.button!==0))return;
+  swipeDrag={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),dx:0,moved:false,scrolling:false,fromText:!!e.target.closest('#slideScroll')};
+ });
+ slideCard.addEventListener('pointermove',e=>{
+  const d=swipeDrag;if(!d||d.id!==e.pointerId)return;
+  const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.moved&&!d.scrolling){
+   if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)*1.1){d.scrolling=true;if(d.fromText)slideManualScroll=true;return}
+   if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)*1.15){d.moved=true;slideCard.classList.add('is-dragging');slideCard.setPointerCapture(e.pointerId)}
+  }
+  if(!d.moved)return;
+  e.preventDefault();d.dx=dx;slideCard.style.transform='translate3d('+dx+'px,'+(dy*.16)+'px,0) rotate('+Math.max(-14,Math.min(14,dx/12))+'deg)';slideCard.style.opacity=String(Math.max(.56,1-Math.abs(dx)/700));
+  if(slideIndicator){slideIndicator.textContent=dx<0?'TIẾP THEO':'TRƯỚC ĐÓ';slideIndicator.dataset.direction=dx<0?'next':'prev';slideIndicator.style.opacity=String(Math.min(1,Math.abs(dx)/90))}
+ });
+ function finishSwipe(e,cancelled=false){
+  const d=swipeDrag;if(!d||d.id!==e.pointerId)return;swipeDrag=null;
+  slideCard.classList.remove('is-dragging');if(!d.moved){clearSwipeStyle();return}
+  const threshold=Math.max(65,Math.min(110,slideCard.offsetWidth*.24)),speed=Math.abs(d.dx)/Math.max(1,performance.now()-d.t);
+  if(!cancelled&&(Math.abs(d.dx)>threshold||(Math.abs(d.dx)>35&&speed>.55)))changeSlide(d.dx<0?1:-1);
+  else snapBack();
+ }
+ slideCard.addEventListener('pointerup',e=>finishSwipe(e));
+ slideCard.addEventListener('pointercancel',e=>finishSwipe(e,true));
+ slideCard.addEventListener('lostpointercapture',e=>finishSwipe(e,true));
+ window.addEventListener('pointerup',e=>finishSwipe(e));
+ window.addEventListener('pointercancel',e=>finishSwipe(e,true));
+ slideCard.addEventListener('dragstart',e=>e.preventDefault());
+}
+if(presentation)presentation.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();changeSlide(e.key==='ArrowRight'?1:-1)}
+});
+if($('slidePrev'))$('slidePrev').onclick=()=>changeSlide(-1);
+if($('slideNext'))$('slideNext').onclick=()=>changeSlide(1);
 if($('slidePause'))$('slidePause').onclick=()=>{slidePaused=!slidePaused;slideLast=0;updatePause()};
-if($('slideScroll'))for(const ev of ['wheel','touchstart','pointerdown'])$('slideScroll').addEventListener(ev,()=>{slideManualScroll=true},{passive:true});
+if($('slideScroll'))$('slideScroll').addEventListener('wheel',()=>{slideManualScroll=true},{passive:true});
 function setCleanView(on){
  document.body.classList.toggle('clean-view',on);eyeToggle.setAttribute('aria-pressed',String(on));eyeToggle.setAttribute('aria-label',on?'Hiện giao diện':'Trình chiếu tự động');eyeToggle.title=on?'Hiện giao diện':'Trình chiếu tự động';
  if(on)startPresentation();else stopPresentation();
