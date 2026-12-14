@@ -7,8 +7,57 @@
 <title>Merry christmas 2026 An Khánh cuti</title>
 <meta name="description" content="Mỗi bức ảnh là một kỷ niệm, mỗi kỷ niệm là một lời chúc.">
 <link rel="stylesheet" href="style.css?v=20261215-swipe">
+<link rel="stylesheet" href="intro.css?v=1">
+<script>document.documentElement.classList.add("intro-lock")</script>
 </head>
 <body>
+<div id="giftIntro" role="dialog" aria-label="Hộp quà Giáng sinh">
+<div id="giftSparks" aria-hidden="true"></div>
+<button id="giftBtn" class="gift-btn" type="button" aria-label="Chạm để mở hộp quà" aria-expanded="false">
+<svg viewBox="0 0 400 430" aria-hidden="true">
+<defs>
+<linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#e5453d"/><stop offset="1" stop-color="#d63a34"/></linearGradient>
+<linearGradient id="gR" x1="0" x2="1"><stop offset="0" stop-color="#a92a27"/><stop offset="1" stop-color="#8f2122"/></linearGradient>
+<linearGradient id="rbL" x1="0" x2="1"><stop offset="0" stop-color="#f0382f"/><stop offset="1" stop-color="#d42a26"/></linearGradient>
+<linearGradient id="rbR" x1="0" x2="1"><stop offset="0" stop-color="#c0221f"/><stop offset="1" stop-color="#a51a1a"/></linearGradient>
+<linearGradient id="lidT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee4a41"/><stop offset="1" stop-color="#c9322d"/></linearGradient>
+<radialGradient id="inner" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#d9c9c6"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4b8" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd36a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="200" cy="372" rx="170" ry="28" fill="#000" opacity=".28"/>
+<!-- thân hộp -->
+<polygon points="60,150 200,195 200,355 60,310" fill="url(#gL)"/>
+<polygon points="200,195 340,150 340,310 200,355" fill="url(#gR)"/>
+<polygon points="112.4,167 141.6,176.5 141.6,336.5 112.4,327" fill="url(#rbL)"/>
+<polygon points="258.4,176.4 287.6,166.8 287.6,326.8 258.4,336.4" fill="url(#rbR)"/>
+<!-- miệng hộp (bên trong) -->
+<polygon points="60,150 200,105 340,150 200,195" fill="#7d1719"/>
+<polygon points="72,150 200,110 328,150 200,188" fill="url(#inner)"/>
+<polygon points="72,150 200,110 200,150 72,168" fill="#000" opacity=".12"/>
+<ellipse id="giftGlow" cx="200" cy="140" rx="190" ry="120" fill="url(#glow)"/>
+<!-- nắp -->
+<g id="giftLid">
+<polygon points="54,132 200,178 200,212 54,166" fill="url(#gL)"/>
+<polygon points="200,178 346,132 346,166 200,212" fill="url(#gR)"/>
+<polygon points="112.4,150.4 141.6,159.6 141.6,193.6 112.4,184.4" fill="url(#rbL)"/>
+<polygon points="258.4,159.6 287.6,150.4 287.6,184.4 258.4,193.6" fill="url(#rbR)"/>
+<polygon points="54,132 200,88 346,132 200,178" fill="url(#lidT)"/>
+<polygon points="112.4,150.4 141.6,159.6 287.6,114.4 258.4,105.6" fill="#f23b32"/>
+<polygon points="258.4,159.6 287.6,150.4 141.6,105.6 112.4,114.4" fill="#e32f2a" opacity=".92"/>
+<!-- nơ -->
+<g transform="translate(200 133)">
+<path d="M0,0 C-20,-52 -62,-52 -52,-18 C-46,2 -12,6 0,0Z" fill="#e8312b"/>
+<path d="M0,0 C22,-70 70,-48 64,-24 C60,-4 14,8 0,0Z" fill="#d12622"/>
+<path d="M0,0 C-30,-22 -44,-34 -38,-14" fill="none" stroke="#ff6b5f" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<path d="M-4,2 L-26,26 L-12,24 Z M4,2 L30,22 L16,22 Z" fill="#b81f1d"/>
+<ellipse cx="0" cy="-2" rx="13" ry="10" fill="#f23b32"/>
+</g>
+</g>
+</svg>
+<span id="giftFlash"></span>
+</button>
+<p class="gift-hint">Chạm vào hộp quà để mở</p>
+</div>
 <div class="festive-frame" aria-hidden="true"><img class="pine pine-left" src="assets/christmas-corner.svg" alt=""><img class="pine pine-right" src="assets/christmas-corner.svg" alt=""><span class="hanging-ball ball-left"></span><span class="hanging-ball ball-right"></span></div><div id="snow" aria-hidden="true"></div>
 <header class="christmas-header"><h1><span class="title-line"><span class="merry">Merry</span> <span class="christmas">christmas <span class="year">2026</span></span></span><span class="name-line"><span></span><em>An Khánh cuti</em><span></span></span></h1></header>
 <main class="tree-main">
@@ -49,5 +98,5 @@
 <div class="ambience-controls" aria-label="Điều khiển hiệu ứng và âm nhạc"><button id="musicToggle" class="ambience-button" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="musicLabel">Nhạc: Tắt</span></button><button id="snowToggle" class="ambience-button" type="button" aria-pressed="true"><span aria-hidden="true">❄</span> <span id="snowLabel">Tuyết: Bật</span></button><button id="eyeToggle" class="eye-toggle" type="button" aria-pressed="false" aria-label="Ẩn giao diện" title="Ẩn giao diện"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/><path class="eye-slash" d="m4 3 16 18"/></svg></button></div><p class="tree-caption">Kéo để xoay cây thông · Chạm ảnh để mở lời chúc</p>
 </main>
 <dialog id="viewer" aria-labelledby="wishTitle"><div class="dialog-top"><span id="position">KỶ NIỆM</span><button class="close icon-btn" aria-label="Đóng" id="close">×</button></div><div id="media" class="media"></div><div class="wish"><p class="eyebrow">✧ &nbsp; A CHRISTMAS WISH &nbsp; ✧</p><section class="wish-language wish-vi" lang="vi"><span class="language-label">TIẾNG VIỆT</span><h2 id="wishTitle"></h2><p id="wishText"></p></section><div class="wish-language-divider" aria-hidden="true">✧</div><section class="wish-language wish-en" lang="en"><span class="language-label">ENGLISH</span><h3 id="wishTitleEn"></h3><p id="wishTextEn"></p></section></div><div class="nav"><button id="prev" aria-label="Kỷ niệm trước">‹</button><span id="navCounter"></span><button id="next" aria-label="Kỷ niệm tiếp theo">›</button></div></dialog>
-<audio id="christmasMusic" src="assets/christmas-music.mp3" loop preload="none"></audio><script src="memories.js"></script><script src="app.js?v=20261215-swipe"></script><script src="tree3d.js?v=20261215-lights"></script>
+<audio id="christmasMusic" src="assets/christmas-music.mp3" loop preload="none"></audio><script src="memories.js"></script><script src="app.js?v=20261215-swipe"></script><script src="tree3d.js?v=20261215-lights"></script><script src="intro.js?v=1"></script>
 </body></html>
