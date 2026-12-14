@@ -59,3 +59,6 @@ body .eye-toggle:hover,body .eye-toggle:focus-visible{opacity:1;background:#630e
 .clean-view .eye-toggle{opacity:.62;width:44px;height:44px;background:#630e1580}
 .clean-view .eye-toggle .eye-slash{display:block}
 @media(max-width:760px){body .eye-toggle{height:42px;width:42px;flex-basis:42px}.clean-view .tree-main .tree-area{width:min(96vw,calc((100svh - 38px)*.79));min-width:0}}
+/* Rendered festive packages conceal the tree stand, without blocking the photos. */
+.gift-boxes{position:absolute;left:50%;bottom:8%;width:58%;height:auto;transform:translateX(-50%);display:block;z-index:1;pointer-events:none;user-select:none;filter:drop-shadow(0 6px 7px #2e03057a)}
+@media(max-width:760px){.gift-boxes{width:59%;bottom:8%}}
