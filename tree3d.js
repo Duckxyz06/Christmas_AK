@@ -26,29 +26,13 @@
   }
   star.style.top=(h/2-(2.20-1.11)*scale)/h*100+'%';star.style.transform='translate(-50%,-50%)';
  }
- // The gift turntable uses the very same angle as the tree, including dragging.
- const giftCanvas=document.getElementById('giftCanvas'),giftStill=document.getElementById('giftStill');
- const giftContext=giftCanvas?.getContext('2d',{alpha:true}),giftAtlas=new Image();
- const GIFT_FRAMES=32,GIFT_COLUMNS=8,GIFT_ROWS=4;let giftLoaded=false,giftLast=-999,giftW=0,giftH=0;
- giftAtlas.onload=()=>{giftW=giftAtlas.naturalWidth/GIFT_COLUMNS;giftH=giftAtlas.naturalHeight/GIFT_ROWS;if(!giftContext||!Number.isInteger(giftW)||!Number.isInteger(giftH))return;giftCanvas.width=giftW;giftCanvas.height=giftH;giftLoaded=true;request()};
- giftAtlas.src='assets/gift-turntable.webp';
- function drawGifts(){
-  if(!giftLoaded)return;
-  const k=((angle/(2*Math.PI)*GIFT_FRAMES)%GIFT_FRAMES+GIFT_FRAMES)%GIFT_FRAMES;
-  if(Math.abs(k-giftLast)<.012)return;
-  giftLast=k;const lo=Math.floor(k),hi=(lo+1)%GIFT_FRAMES,f=k-lo;
-  function paint(i,alpha,mode){giftContext.globalAlpha=alpha;giftContext.globalCompositeOperation=mode;giftContext.drawImage(giftAtlas,(i%GIFT_COLUMNS)*giftW,Math.floor(i/GIFT_COLUMNS)*giftH,giftW,giftH,0,0,giftW,giftH)}
-  giftContext.clearRect(0,0,giftW,giftH);paint(lo,1-f,'source-over');if(f>.001)paint(hi,f,'lighter');
-  giftContext.globalAlpha=1;giftContext.globalCompositeOperation='source-over';
-  giftCanvas.style.display='block';if(giftStill)giftStill.style.display='none';
- }
  function request(){dirty=true;if(!raf)raf=requestAnimationFrame(frame)}
  function frame(t){
   raf=0;const dt=last?Math.min(t-last,50):16;last=t;
   if(auto&&!drag&&!document.getElementById('viewer').open){targetAngle+=dt*.00040;dirty=true}
   const delta=targetAngle-angle;
   if(Math.abs(delta)>.0001){angle+=delta*(reduce?1:1-Math.exp(-dt/46));if(Math.abs(targetAngle-angle)<.0001)angle=targetAngle;dirty=true}
-  if(dirty){dirty=false;if(ready){if(mode==="webgl")draw();else showSprite();drawGifts();place()}}
+  if(dirty){dirty=false;if(ready){if(mode==="webgl")draw();else showSprite();place()}}
   if(auto||Math.abs(targetAngle-angle)>.0001)raf=requestAnimationFrame(frame);else last=0;
  }
  function rotateBy(d){targetAngle+=d;request()}
