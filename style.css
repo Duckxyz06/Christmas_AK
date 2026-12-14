@@ -160,3 +160,9 @@ body.clean-view .eye-toggle{opacity:.75!important}
 
 .presentation-card{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)}
 .presentation-card.is-dragging{transition:none!important}
+
+/* Đang trình chiếu: nút thoát là dấu X ở góc trái trên */
+body.clean-view .eye-toggle{position:fixed!important;top:calc(14px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));right:auto;bottom:auto;width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;border-radius:50%!important;opacity:.85!important;z-index:60;font-size:20px}
+body.clean-view .eye-toggle #eyeLabel{display:none}
+body.clean-view .eye-toggle #eyeIcon{font-size:20px;line-height:1}
+body.clean-view .eye-toggle:hover,body.clean-view .eye-toggle:focus-visible{opacity:1!important}
