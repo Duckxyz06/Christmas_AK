@@ -59,3 +59,6 @@ body .eye-toggle:hover,body .eye-toggle:focus-visible{opacity:1;background:#630e
 .clean-view .eye-toggle{opacity:.62;width:44px;height:44px;background:#630e1580}
 .clean-view .eye-toggle .eye-slash{display:block}
 @media(max-width:760px){body .eye-toggle{height:42px;width:42px;flex-basis:42px}.clean-view .tree-main .tree-area{width:min(96vw,calc((100svh - 38px)*.79));min-width:0}}
+
+/* Compatibility with a previous cached HTML document: never show the removed gift elements. */
+#giftStill,#giftCanvas,.gift-boxes,.gift-spin-canvas,img[src*="gift-boxes.webp"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}

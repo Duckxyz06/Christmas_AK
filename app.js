@@ -1,3 +1,5 @@
+// Remove obsolete gift elements if a browser retained an earlier HTML version.
+document.querySelectorAll('#giftStill,#giftCanvas,.gift-boxes,.gift-spin-canvas,img[src*="gift-boxes.webp"]').forEach(el=>el.remove());
 const wishes=[
 ["Bình an","Chúc bạn một mùa Giáng sinh thật bình yên, nơi mọi lo lắng đều dịu lại và trái tim luôn được sưởi ấm."],
 ["Nụ cười","Mong nụ cười trong những bức ảnh sẽ luôn hiện diện trong cuộc sống, dù hôm nay có là ngày như thế nào."],
