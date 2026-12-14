@@ -66,3 +66,13 @@ body .eye-toggle:hover,body .eye-toggle:focus-visible{opacity:1;background:#630e
 #bulbGlow{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;z-index:1;mix-blend-mode:screen;animation:bulbBreath 2.7s ease-in-out infinite alternate}
 @keyframes bulbBreath{from{opacity:.72}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#bulbGlow{animation:none;opacity:.92}}
+/* Bilingual greetings: Vietnamese above, English below, with scroll-safe reading on phones. */
+body #viewer .wish-language{margin:0 auto;max-width:100%;text-align:center}
+body #viewer .language-label{display:block;font-family:WishLora,Georgia,serif;font-size:10px;font-weight:400;letter-spacing:1.6px;color:#e8c790;margin:4px 0 9px}
+body #viewer .wish-language h2,body #viewer .wish-language h3{font-family:WishLora,Georgia,serif;font-size:clamp(24px,5vw,30px);font-weight:700;line-height:1.32;color:var(--gold);margin:0 0 9px}
+body #viewer .wish-language h3{font-size:clamp(21px,4.7vw,27px)}
+body #viewer .wish-language p{font-family:WishLora,Georgia,serif;font-size:clamp(15px,3.8vw,18px);line-height:1.7;white-space:pre-line;overflow-wrap:break-word;margin:0 auto 10px;color:var(--cream)}
+body #viewer .wish-language-divider{display:flex;align-items:center;justify-content:center;gap:12px;color:#e7be70;font-size:14px;margin:16px 0 12px}
+body #viewer .wish-language-divider:before,body #viewer .wish-language-divider:after{content:'';height:1px;background:#e7be7066;flex:1}
+body #viewer .dialog-top{position:sticky;top:0;z-index:5;background:#720f16f5}
+body #viewer .nav{position:sticky;bottom:0;z-index:5;background:#720f16f5;padding-top:8px}

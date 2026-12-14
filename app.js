@@ -1,25 +1,105 @@
 // Remove obsolete gift elements if a browser retained an earlier HTML version.
 document.querySelectorAll('#giftStill,#giftCanvas,.gift-boxes,.gift-spin-canvas,img[src*="gift-boxes.webp"]').forEach(el=>el.remove());
-const wishes=[
-["Bình an","Chúc bạn một mùa Giáng sinh thật bình yên, nơi mọi lo lắng đều dịu lại và trái tim luôn được sưởi ấm."],
-["Nụ cười","Mong nụ cười trong những bức ảnh sẽ luôn hiện diện trong cuộc sống, dù hôm nay có là ngày như thế nào."],
-["Điều kỳ diệu","Chúc bạn gặp được những điều kỳ diệu rất đỗi giản dị: một tin nhắn bất ngờ, một cái ôm và một ngày thật đẹp."],
-["Hạnh phúc","Mong bạn luôn có đủ niềm vui để mỉm cười, đủ yêu thương để hạnh phúc và đủ hy vọng để bước tiếp."],
-["Ước mơ","Chúc những ước mơ bạn đang ấp ủ sẽ từng chút một trở thành hiện thực. Hãy luôn tin vào bản thân nhé."],
-["Ấm áp","Giữa những ngày se lạnh, mong bạn luôn tìm được một nơi ấm áp để trở về và những người thật lòng để sẻ chia."],
-["May mắn","Mong mùa lễ hội này mang đến thật nhiều may mắn, những cơ hội mới và những bất ngờ dễ thương."],
-["Tình bạn","Chúc những tình bạn đẹp luôn bền lâu, để dù thời gian có trôi qua, ta vẫn có thật nhiều chuyện để kể."],
-["Can đảm","Chúc bạn luôn đủ can đảm để thử điều mới, đủ kiên nhẫn trước khó khăn và đủ dịu dàng với chính mình."],
-["Khoảnh khắc","Mong mỗi ngày đều có một khoảnh khắc xinh đẹp để bạn cất giữ, như bức ảnh nhỏ trên cây thông này."],
-["Yêu thương","Chúc bạn được yêu thương theo cách bạn xứng đáng, được lắng nghe và được là chính mình."],
-["Sức khỏe","Mong bạn luôn khỏe mạnh, ăn ngon, ngủ yên và thức dậy với trái tim nhẹ nhõm mỗi sáng."],
-["Khởi đầu mới","Chúc năm mới mở ra thật nhiều cơ hội, những chuyến đi đáng nhớ và hành trình đầy màu sắc."],
-["Niềm tin","Mong dù có những lúc mọi thứ không như ý, bạn vẫn giữ được niềm tin rằng những điều tốt đẹp đang ở phía trước."],
-["Kỷ niệm","Chúc chúng ta có thêm thật nhiều kỷ niệm đẹp, để mỗi mùa Giáng sinh nhìn lại đều thấy lòng mình ấm áp."],
-["Món quà thời gian","Những khoảnh khắc chuyển động rồi sẽ thành ký ức. Chúc bạn luôn có thời gian cho những điều mình yêu."],
-["Giáng sinh an lành","Merry Christmas! Mong mọi điều dịu dàng nhất sẽ đến với bạn, hôm nay và trong suốt năm mới."]
+const wishes = [
+  [
+    "Bình an",
+    "Chúc An Khánh một mùa Giáng sinh thật bình yên, nơi mọi lo lắng đều dịu lại và trái tim luôn được sưởi ấm.",
+    "Peace",
+    "Wishing you a peaceful Christmas, An Khánh, where all your worries fade away and your heart is always filled with warmth."
+  ],
+  [
+    "Nụ cười",
+    "Chúc An Khánh sẽ sống một cuộc đời mà khi ngoảnh đầu nhìn lại sẽ cười nhiều hơn nuối tiếc.",
+    "Smiles",
+    "May you live a life that, when you look back on it, gives you more reasons to smile than things to regret."
+  ],
+  [
+    "Điều kỳ diệu",
+    "Phước được tạo ra từ sự tích lũy từ nhiều đời và nó cũng xuất phát từ những sự tích cực. Chúc an Khánh sẽ luôn tích cực giữa cuộc đời này dù bao nhiêu giông bão đi nữa.",
+    "Miracles",
+    "Blessings are built up over many lifetimes, and they also grow from the positivity we bring into the world. No matter how many storms life brings your way, An Khánh, I hope you never lose your positive outlook."
+  ],
+  [
+    "Hạnh phúc",
+    "Gian nan nuôi chí lớn, tích cực nuôi tâm hồn mạnh mẽ, mỉm cười mỗi ngày thì sẽ vượt qua hết tiêu cực đó nhen.",
+    "Happiness",
+    "Hardships build determination, and positivity nurtures a resilient soul. Keep smiling every day, and little by little, you’ll overcome all that negativity, okay?"
+  ],
+  [
+    "Ước mơ",
+    "Hãy để những mục tiêu, kỳ vọng trở thành một việc mà An Khánh có thể làm hằng ngày sau này.",
+    "Dreams",
+    "May the things you dream of and aspire to today become part of your everyday life someday, An Khánh."
+  ],
+  [
+    "Ấm áp",
+    "Giữa những ngày se lạnh, mong An Khánh luôn tìm được một nơi ấm áp để trở về và những người thật lòng để sẻ chia.",
+    "Warmth",
+    "On chilly days, may you always have a warm place to come home to and genuine people to share your thoughts and feelings with."
+  ],
+  [
+    "May mắn",
+    "May mắn chỉ là một phụ kiện cho sự cố gắng và kỷ luật, mong An Khánh luôn được trang bị phụ kiện này trong mọi việc mình làm.",
+    "Good Luck",
+    "Think of luck as a little accessory that complements hard work and discipline. I hope you always have that special accessory with you in everything you do."
+  ],
+  [
+    "Tình bạn",
+    "Chúc những tình bạn đẹp luôn bền lâu, để dù thời gian có trôi qua, An Khánh vẫn có thật nhiều chuyện để kể. Rắn độc, mãng xà hãy tránh xa An Khánh raaa",
+    "Friendship",
+    "May your beautiful friendships stand the test of time, so that no matter how many years go by, you’ll always have plenty of stories to tell. And to all the snakes and toxic people out there, stay far, far away from An Khánh!"
+  ],
+  [
+    "Can đảm",
+    "Chúc An Khánh luôn đủ can đảm để thử điều mới, đủ kiên nhẫn trước khó khăn và đủ dịu dàng với chính mình. \"Lửa thử vàng, gian nan thử sức\"",
+    "Courage",
+    "May you always have the courage to try new things, the patience to face challenges, and the kindness to be gentle with yourself.\n\n“Gold is tested by fire, and strength by adversity.”"
+  ],
+  [
+    "Khoảnh khắc",
+    "Mong mỗi ngày An Khánh đều có một khoảnh khắc xinh đẹp để đăng lên MXH từ những điều tích cực xung quanh đến sự dễ thương mà cuộc đời đem lại.",
+    "Little Moments",
+    "I hope every day brings you a lovely little moment worth sharing on social media, whether it’s the positivity around you or the adorable surprises life has in store for you."
+  ],
+  [
+    "Yêu thương",
+    "Chúc bạn được yêu thương theo cách bạn xứng đáng, được lắng nghe và được là chính mình.",
+    "Love",
+    "May you be loved the way you deserve, truly heard, and free to be yourself."
+  ],
+  [
+    "Sức khỏe",
+    "Mong An Khánh luôn khỏe mạnh, ăn ngon, ngủ yên và thức dậy với trái tim nhẹ nhõm mỗi sáng.",
+    "Good Health",
+    "May you always be healthy, enjoy your meals, sleep peacefully, and wake up every morning with a light heart."
+  ],
+  [
+    "Khởi đầu mới",
+    "Chúc năm mới mở ra thật nhiều cơ hội, những chuyến đi đáng nhớ và hành trình đầy màu sắc trên chuyến hành trình của cô giáo nhỏ.",
+    "New Beginnings",
+    "May the New Year bring you countless opportunities, unforgettable trips, and colorful adventures as you continue your journey, little teacher."
+  ],
+  [
+    "Niềm tin",
+    "Mong dù có những lúc mọi thứ không như ý, An Khánh vẫn giữ được niềm tin rằng những điều tốt đẹp đang ở phía trước.",
+    "Faith",
+    "Even when things don’t go as planned, I hope you never lose faith that wonderful things are still waiting for you up ahead."
+  ],
+  [
+    "Kỷ niệm",
+    "Chúc An Khánh sẽ có thêm thật nhiều kỷ niệm đẹp, để mỗi mùa Giáng sinh nhìn lại đều thấy lòng mình ấm áp.",
+    "Memories",
+    "May you make many more beautiful memories, An Khánh, so that every Christmas, looking back on them fills your heart with warmth."
+  ]
 ];
 const $=id=>document.getElementById(id);
+// Allow an old cached document to display the bilingual text as well.
+if(!$('wishTitleEn')&&$('wishText')){
+ const area=document.createElement('div');
+ area.innerHTML='<div class="wish-language-divider" aria-hidden="true">✧</div><section class="wish-language wish-en" lang="en"><span class="language-label">ENGLISH</span><h3 id="wishTitleEn"></h3><p id="wishTextEn"></p></section>';
+ $('wishText').insertAdjacentElement('afterend',area);
+}
+
 let opened=new Set();try{opened=new Set(JSON.parse(localStorage.getItem('christmas-memories-v1')||'[]').filter(n=>Number.isInteger(n)&&n>=0&&n<memories.length))}catch{}
 let active=0,lastFocus=null;
 const coords=[[50,19,-7],[43,30,8],[59,30,-6],[34,42,-9],[50,42,5],[66,42,-6],[27,54,7],[42,54,-5],[58,54,8],[73,54,-8],[17,68,-7],[33,68,5],[50,68,-6],[67,68,7],[83,68,-5]];
@@ -29,7 +109,7 @@ const photoButtons=memories.map((m,i)=>{
  const img=document.createElement('img');img.src=m.thumb;img.alt='';button.append(img);$('ornaments').append(button);button.addEventListener('click',e=>{if(!window.treeWasDragged)openMemory(i)});return button;
 });
 function update(){photoButtons.forEach(b=>b.classList.toggle('opened',opened.has(+b.dataset.index)))}
-function openMemory(i){active=(i+memories.length)%memories.length;const m=memories[active];opened.add(active);try{localStorage.setItem('christmas-memories-v1',JSON.stringify([...opened]))}catch{}update();$('media').replaceChildren();const media=document.createElement(m.type==='video'?'video':'img');media.src=m.src;media.alt='Kỷ niệm '+(active+1);$('media').append(media);$('wishTitle').textContent=wishes[active][0];$('wishText').textContent=wishes[active][1];$('position').textContent=(m.type==='video'?'VIDEO':'KỶ NIỆM')+' '+String(active+1).padStart(2,'0');$('navCounter').textContent=(active+1)+' / '+memories.length;if(!$('viewer').open){lastFocus=document.activeElement;$('viewer').showModal();$('close').focus()}}
+function openMemory(i){active=(i+memories.length)%memories.length;const m=memories[active];opened.add(active);try{localStorage.setItem('christmas-memories-v1',JSON.stringify([...opened]))}catch{}update();$('media').replaceChildren();const media=document.createElement(m.type==='video'?'video':'img');media.src=m.src;media.alt='Kỷ niệm '+(active+1);$('media').append(media);$('wishTitle').textContent=wishes[active][0];$('wishText').textContent=wishes[active][1];$('wishTitleEn').textContent=wishes[active][2];$('wishTextEn').textContent=wishes[active][3];$('position').textContent=(m.type==='video'?'VIDEO':'KỶ NIỆM')+' '+String(active+1).padStart(2,'0');$('navCounter').textContent=(active+1)+' / '+memories.length;if(!$('viewer').open){lastFocus=document.activeElement;$('viewer').showModal();$('close').focus()}$('viewer').scrollTop=0}
 $('close').onclick=()=>$('viewer').close();$('next').onclick=()=>openMemory(active+1);$('prev').onclick=()=>openMemory(active-1);$('viewer').addEventListener('click',e=>{if(e.target===$('viewer')){const r=$('viewer').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('viewer').close()}});$('viewer').addEventListener('close',()=>{$('media').replaceChildren();lastFocus?.focus()});document.addEventListener('keydown',e=>{if($('viewer').open){if(e.key==='ArrowRight')openMemory(active+1);if(e.key==='ArrowLeft')openMemory(active-1)}});
 // Preferences stay local; the music uses the browser's real playback state.
 const audio=$('christmasMusic'),musicToggle=$('musicToggle'),snowToggle=$('snowToggle');
