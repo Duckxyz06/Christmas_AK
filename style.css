@@ -211,3 +211,35 @@ body{background:radial-gradient(ellipse at 50% 52%,#ffd3e3 0%,#ff9fc2 38%,#f4709
 .christmas-header h1 em{color:#fff4bf}
 body .tree-caption,.tree-caption{color:#fff;text-shadow:0 2px 10px #b32a5faa}
 .gift-hint{color:#fff!important;text-shadow:0 1px 3px #a3225a,0 2px 14px #b32a5fe6!important;font-weight:700!important}
+
+/* ---- Thẻ lời chúc màu hồng (trình chiếu + hộp xem ảnh) ---- */
+.presentation-card{background:linear-gradient(160deg,#fff0f6f7,#ffd0e1f2);border:1px solid #ff9fc4;box-shadow:0 12px 44px #a3225a55,inset 0 0 40px #ffffffaa;color:#6b1237}
+.presentation-slide:before,.presentation-slide:after{background:linear-gradient(145deg,#ffc2d8,#ff9fc4);border-color:#ffffffaa;box-shadow:0 9px 22px #a3225a40}
+.presentation-card-top{color:#b02a62}
+.presentation-pause{color:#b02a62;border-color:#ff8fb7;background:#ffffffb3;opacity:1}
+.presentation-lang{color:#c2417a}
+.presentation-slide .presentation-scroll h3{color:#c01f60}
+.presentation-slide .presentation-scroll p{color:#5e1131}
+.presentation-divider{color:#e0689a}
+.presentation-scroll{scrollbar-color:#ff8fb7 transparent}
+.presentation-photo{border-color:#fff;background:#ffe3ee;box-shadow:0 7px 20px #a3225a55}
+.presentation-progress{background:#ffffffaa}
+.presentation-progress>div{background:linear-gradient(90deg,#ff7aa8,#ffb3cd)}
+.swipe-hint{color:#b02a62}
+.swipe-indicator{border-color:#ff8fb7;color:#fff;background:#d8386fe6}
+dialog{background:#fff0f6;color:#5e1131;border-color:#ff9fc4;box-shadow:0 18px 90px #a3225a88}
+dialog::backdrop{background:#5a0f2ecc}
+.dialog-top,.eyebrow{color:#b02a62}
+.eyebrow span{background:#e0689a}
+.media{background:#ffd9e8}
+.wish h2{color:#c01f60}
+.nav{color:#b02a62}
+.nav button,.close{background:#ffffffcc;border-color:#ff8fb7;color:#b02a62}
+body #viewer .dialog-top,body #viewer .nav{background:#fff0f6f5;color:#b02a62}
+body #viewer .wish-language h2,body #viewer .wish-language h3{color:#c01f60}
+body #viewer .wish-language p{color:#5e1131}
+body #viewer .wish-language-divider{color:#e0689a}
+body #viewer .wish-language-divider:before,body #viewer .wish-language-divider:after{background:#e0689a66}
+body #viewer .language-label{color:#c2417a}
+body #viewer .wish .eyebrow{color:#b02a62}
+body #viewer .media{background:#ffd9e8}
