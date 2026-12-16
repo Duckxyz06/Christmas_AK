@@ -1,7 +1,7 @@
 // Bấm vào ngôi sao trên đỉnh cây -> phát video. Không có gợi ý/nhãn nào trên giao diện.
 (function(){
   const star=document.getElementById('star');if(!star)return;
-  const SRC='assets/star-video.mp4?v=1';
+  const SRC='assets/star-video.mp4?v=2';
   let modal=null,video=null,resumeMusic=false,lastFocus=null;
   function build(){
     modal=document.createElement('div');modal.id='starVideoModal';modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Video');
