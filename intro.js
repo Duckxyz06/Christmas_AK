@@ -48,7 +48,7 @@
     })(t0);
   }
   let opened=false;
-  function reveal(){root.classList.remove('intro-lock');intro.classList.add('done');
+  function reveal(){root.classList.remove('intro-lock');document.dispatchEvent(new Event('gift-opened'));intro.classList.add('done');
     setTimeout(()=>{intro.remove();window.dispatchEvent(new Event('resize'))},1100)}
   btn.addEventListener('click',()=>{
     if(opened)return;opened=true;btn.setAttribute('aria-expanded','true');btn.disabled=true;
