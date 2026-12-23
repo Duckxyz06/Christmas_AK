@@ -17,7 +17,7 @@
 #guideChibi .cb-bub{right:calc(100% - 14px);bottom:62%;max-width:min(205px,calc(100vw - 168px));opacity:0}
 #guideChibi.say .cb-bub{animation:cbBubIn .35s ease-out .25s forwards}
 #guideChibi .cb-bub i{right:-8px;bottom:14px;transform:rotate(-45deg)}
-#fabTip,#starTip{display:none!important}
+#fabTip{display:none!important}
 .clean-view #guideChibi,html.sv-open #guideChibi,html.lt-open #guideChibi,html.intro-lock #guideChibi{display:none}
 
 /* 2) Chibi theo từng kỷ niệm */

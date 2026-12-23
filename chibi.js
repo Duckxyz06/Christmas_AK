@@ -12,7 +12,7 @@
     const fabTip=$('fabTip'),slideTip=$('slideshowTip'),star=$('star');if(!star)return;
     const g=document.createElement('div');g.id='guideChibi';g.setAttribute('aria-hidden','true');
     const b=bub('');g.append(img(1),b);document.body.appendChild(g);
-    const MSG={fab:'Bấm vào chiếc nơ để xem phần trình chiếu siêu cuti nhé!',star:'Ngôi sao đang sáng đó, bấm vào xem nhé ✨'};
+    const MSG={fab:'Bấm vào chiếc nơ để xem phần trình chiếu siêu cuti nhé!',star:'Xem hết 15 kỷ niệm rồi! Ngôi sao đang sáng đó ✨'};
     let cur=null;
     function want(){
       if($('giftIntro'))return null;
