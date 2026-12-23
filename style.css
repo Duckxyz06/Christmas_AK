@@ -213,12 +213,12 @@ body .tree-caption,.tree-caption{color:#fff;text-shadow:0 2px 10px #b32a5faa}
 .gift-hint{color:#fff!important;text-shadow:0 1px 3px #a3225a,0 2px 14px #b32a5fe6!important;font-weight:700!important}
 
 /* ---- Thẻ lời chúc màu hồng (trình chiếu + hộp xem ảnh) ---- */
-.presentation-card{background:linear-gradient(160deg,#fff0f6f7,#ffd0e1f2);border:1px solid #ff9fc4;box-shadow:0 12px 44px #a3225a55,inset 0 0 40px #ffffffaa;color:#6b1237}
+.presentation-card{background:linear-gradient(160deg,#fff0f6f7,#ffd0e1f2);border:1px solid #ff9fc4;box-shadow:0 12px 44px #a3225a55,inset 0 0 40px #ffffffaa;color:#2f2216}
 .presentation-slide:before,.presentation-slide:after{background:linear-gradient(145deg,#ffc2d8,#ff9fc4);border-color:#ffffffaa;box-shadow:0 9px 22px #a3225a40}
 .presentation-card-top{color:#b02a62}
 .presentation-pause{color:#b02a62;border-color:#ff8fb7;background:#ffffffb3;opacity:1}
 .presentation-lang{color:#c2417a}
-.presentation-slide .presentation-scroll h3{color:#c01f60}
+.presentation-slide .presentation-scroll h3{color:#9c2b1f}
 .presentation-slide .presentation-scroll p{color:#5e1131}
 .presentation-divider{color:#e0689a}
 .presentation-scroll{scrollbar-color:#ff8fb7 transparent}
@@ -232,11 +232,11 @@ dialog::backdrop{background:#5a0f2ecc}
 .dialog-top,.eyebrow{color:#b02a62}
 .eyebrow span{background:#e0689a}
 .media{background:#ffd9e8}
-.wish h2{color:#c01f60}
+.wish h2{color:#9c2b1f}
 .nav{color:#b02a62}
 .nav button,.close{background:#ffffffcc;border-color:#ff8fb7;color:#b02a62}
 body #viewer .dialog-top,body #viewer .nav{background:#fff0f6f5;color:#b02a62}
-body #viewer .wish-language h2,body #viewer .wish-language h3{color:#c01f60}
+body #viewer .wish-language h2,body #viewer .wish-language h3{color:#9c2b1f}
 body #viewer .wish-language p{color:#5e1131}
 body #viewer .wish-language-divider{color:#e0689a}
 body #viewer .wish-language-divider:before,body #viewer .wish-language-divider:after{background:#e0689a66}
@@ -264,3 +264,49 @@ html.sv-open #starTip{display:none}
 #fabTip{right:70px;bottom:3px;max-width:min(215px,calc(100vw - 112px));padding:8px 12px;font-size:13px;line-height:1.35;border-radius:14px;transform-origin:100% 70%}
 #fabTip i{right:-8px;bottom:17px;border-right:2px solid #ffb3cd;border-top:2px solid #ffb3cd;border-bottom:0;transform:rotate(45deg)}
 @keyframes tipFloat{50%{transform:translateX(-4px)}}
+
+/* ---- Bức thư (phong bì SVG nền trong suốt + chữ chạy từng từ) ---- */
+html.lt-open{overflow:hidden}
+#letterModal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:12px;background:#2a1a0fd9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .32s ease}
+#letterModal[hidden]{display:none}
+#letterModal.show{opacity:1}
+#letterModal .lt-wrap{position:relative;container-type:inline-size;width:min(98vw,500px,calc(92vh*600/960));aspect-ratio:600/960;transform:translateY(30px) scale(.9);transition:transform .7s cubic-bezier(.2,.9,.3,1.1);filter:drop-shadow(0 20px 40px #3a0020aa)}
+#letterModal.show .lt-wrap{transform:none}
+#letterModal .lt-back,#letterModal .lt-front,#letterModal .lt-sheet{position:absolute;inset:0}
+#letterModal .lt-front{pointer-events:none}
+#letterModal .lt-svg{display:block;width:100%;height:100%;overflow:visible}
+#letterModal .lt-sheet{transform:translateY(34%);transition:transform 1.2s cubic-bezier(.2,.9,.25,1) .25s;cursor:pointer}
+#letterModal.show .lt-sheet{transform:none}
+#letterModal .lt-text{position:absolute;left:10.5%;right:10.5%;top:10.8%;bottom:25%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;color:#2f2216;font:400 clamp(11.5px,3.55cqw,17px)/1.52 WishLora,Georgia,serif;text-align:left;overscroll-behavior:contain}
+#letterModal .lt-text::-webkit-scrollbar{display:none}
+#letterModal .lt-p{margin:0 0 .85em}
+#letterModal .lt-head{font:400 2.1em/1.1 ChristmasName,MerryScript,cursive;color:#9c2b1f;margin-bottom:.55em}
+#letterModal .lt-merry{font-weight:700;color:#9c2b1f;text-align:center;margin-top:1.1em}
+#letterModal .lt-sign{text-align:right;margin:0}
+#letterModal .lt-sign1{margin-top:.8em}
+#letterModal .lt-name{font:400 1.65em/1.2 ChristmasName,MerryScript,cursive;color:#9c2b1f;margin-top:.1em}
+#letterModal .lt-w{opacity:0;transform:translateY(3px);transition:opacity .28s ease,transform .28s ease;display:inline-block;white-space:pre}
+#letterModal .lt-w.on{opacity:1;transform:none}
+#letterModal .lt-close{position:fixed;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:42px;height:42px;border-radius:50%;border:1px solid #ffb3cd;background:#fffffff0;color:#b02a62;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+body #letterModal .lt-p{font-family:WishLora,Georgia,serif;font-style:normal;font-weight:400;letter-spacing:normal;word-spacing:normal;color:#2f2216}
+body #letterModal .lt-head,body #letterModal .lt-name{font-family:MerryVN,Georgia,serif;color:#9c2b1f}
+body #letterModal .lt-head{font-size:2em;line-height:1.15}
+body #letterModal .lt-name{font-size:1.7em;line-height:1.2}
+body #letterModal .lt-merry{font-weight:700;color:#9c2b1f}
+
+/* Font chữ viết tay có đầy đủ dấu tiếng Việt cho bức thư (OFL) */
+@font-face{font-family:PlaywriteVN;src:url('assets/fonts/playwrite-vn.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:DancingVN;src:url('assets/fonts/dancing-vi.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:DancingVN;src:url('assets/fonts/dancing-latin.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body #letterModal .lt-p{font-family:PlaywriteVN,WishLora,Georgia,serif;font-size:.8em;line-height:1.78;color:#2f2216}
+body #letterModal .lt-head,body #letterModal .lt-name{font-family:DancingVN,PlaywriteVN,cursive;font-weight:600;color:#9c2b1f}
+body #letterModal .lt-head{font-size:2.2em;line-height:1.1}
+body #letterModal .lt-name{font-size:1.9em;line-height:1.15}
+body #letterModal .lt-merry{font-family:DancingVN,PlaywriteVN,cursive;font-weight:600;font-size:1.35em;line-height:1.3;color:#9c2b1f}
+body #letterModal .lt-sign1{font-size:.8em}
+
+body #letterModal .lt-p{color:#2f2216;font-size:.78em}
+#letterModal .lt-close{border-color:#cdb386;background:#f6e8c8f0;color:#7a4a22}
+body #letterModal .lt-head{font-size:1.9em;line-height:1.15;color:#9c2b1f}
+body #letterModal .lt-name{font-size:1.7em;color:#9c2b1f}
+body #letterModal .lt-merry{font-size:1.5em;color:#9c2b1f}

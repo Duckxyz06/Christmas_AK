@@ -7,7 +7,7 @@
     modal=document.createElement('div');modal.id='starVideoModal';modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Video');
     modal.innerHTML='<video playsinline controls controlsList="nodownload noremoteplayback" disablepictureinpicture preload="none"></video><button type="button" class="sv-close" aria-label="Đóng">✕</button>';
     document.body.appendChild(modal);video=modal.querySelector('video');
-    modal.querySelector('.sv-close').addEventListener('click',close);
+    modal.querySelector('.sv-close').addEventListener('click',()=>{close();document.dispatchEvent(new Event('star-video-x'))});
     modal.addEventListener('click',e=>{if(e.target===modal)close()});
     video.addEventListener('ended',()=>{video.currentTime=0});
   }
