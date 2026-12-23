@@ -243,3 +243,11 @@ body #viewer .wish-language-divider:before,body #viewer .wish-language-divider:a
 body #viewer .language-label{color:#c2417a}
 body #viewer .wish .eyebrow{color:#b02a62}
 body #viewer .media{background:#ffd9e8}
+
+/* Bong bóng hướng dẫn trên chiếc nơ */
+#fabTip{position:absolute;right:0;bottom:74px;width:max-content;max-width:min(250px,calc(100vw - 28px));padding:10px 14px;border-radius:16px;background:#fff;color:#b02a62;border:2px solid #ffb3cd;font:600 14px/1.4 WishLora,Georgia,serif;text-align:center;box-shadow:0 8px 24px #a3225a55;pointer-events:none!important;transform-origin:85% 100%;animation:tipPop .45s cubic-bezier(.2,1.4,.4,1) both,tipFloat 1.8s ease-in-out .5s infinite}
+#fabTip[hidden]{display:none}
+#fabTip i{position:absolute;right:20px;bottom:-8px;width:14px;height:14px;background:#fff;border-right:2px solid #ffb3cd;border-bottom:2px solid #ffb3cd;transform:rotate(45deg)}
+@keyframes tipPop{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tipFloat{50%{transform:translateY(-5px)}}
+.menu-open #fabTip,.clean-view #fabTip{display:none!important}
