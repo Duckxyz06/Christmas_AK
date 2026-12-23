@@ -368,3 +368,12 @@ body #viewer #close,#starVideoModal .sv-close{background:url(assets/ui/btn-close
 body #viewer #prev{background:url(assets/ui/btn-prev.svg) center/100% 100% no-repeat!important;border:0!important;box-shadow:0 3px 10px #d9327a55!important;font-size:0!important;color:transparent!important;text-shadow:none}
 body #viewer #next{background:url(assets/ui/btn-next.svg) center/100% 100% no-repeat!important;border:0!important;box-shadow:0 3px 10px #d9327a55!important;font-size:0!important;color:transparent!important;text-shadow:none}
 body #viewer #close:hover,body #viewer #prev:hover,body #viewer #next:hover,#starVideoModal .sv-close:hover{filter:brightness(1.07) saturate(1.1)}
+
+/* robustness on phones with boosted/large text */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+.christmas-header h1,.christmas-header h1 *{max-width:100%;overflow-wrap:anywhere}
+#menuPanel{width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box}
+#menuPanel button,#menuPanel .ambience-button{max-width:100%;white-space:normal;line-height:1.2}
+#menuPanel .tree-controls,#menuPanel .ambience-controls{max-width:100%}
+#menuPanel,#menuPanel button,#menuPanel .ambience-button{font-size:min(1em,4.2vw)}
