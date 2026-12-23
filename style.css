@@ -270,7 +270,7 @@ html.lt-open{overflow:hidden}
 #letterModal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:12px;background:#2a1a0fd9;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .32s ease}
 #letterModal[hidden]{display:none}
 #letterModal.show{opacity:1}
-#letterModal .lt-wrap{position:relative;container-type:inline-size;width:min(98vw,500px,calc(92vh*600/960));aspect-ratio:600/960;transform:translateY(30px) scale(.9);transition:transform .7s cubic-bezier(.2,.9,.3,1.1);filter:drop-shadow(0 20px 40px #3a0020aa)}
+#letterModal .lt-wrap{position:relative;container-type:inline-size;width:min(calc(100vw - 28px),500px,calc(92vh*600/960));aspect-ratio:600/960;transform:translateY(30px) scale(.9);transition:transform .7s cubic-bezier(.2,.9,.3,1.1);filter:drop-shadow(0 20px 40px #3a0020aa)}
 #letterModal.show .lt-wrap{transform:none}
 #letterModal .lt-back,#letterModal .lt-front,#letterModal .lt-sheet{position:absolute;inset:0}
 #letterModal .lt-front{pointer-events:none}
@@ -310,3 +310,5 @@ body #letterModal .lt-p{color:#2f2216;font-size:.78em}
 body #letterModal .lt-head{font-size:1.9em;line-height:1.15;color:#9c2b1f}
 body #letterModal .lt-name{font-size:1.7em;color:#9c2b1f}
 body #letterModal .lt-merry{font-size:1.5em;color:#9c2b1f}
+body #letterModal .lt-sign{text-align:left}
+@media (max-height:480px){body #letterModal .lt-text{font-size:9.5px}}
