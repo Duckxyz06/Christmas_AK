@@ -6,8 +6,7 @@
    {t:'Chúc An Khánh có một mùa Noel thật tuyệt vời, tràn đầy niềm vui bên bạn bè và người thân. Mong rằng trong những ngày cuối năm này, Khánh sẽ luôn cảm thấy ấm áp khi tiết trời Đồng Tháp đang lạnh dần.'},
    {t:'Đức mong năm sau có thể được làm việc và gặp An Khánh nhiều hơn nữa. Mong rằng món quà nhỏ này sẽ mang đến cho cô giáo nhỏ một chút ấm áp trong mùa Giáng sinh năm 2026!'},
    {t:'Merry Christmas, An Khánh! 🤩❤️',c:'lt-merry'},
-   {t:'Trân trọng',c:'lt-sign lt-sign1'},
-   {t:'Nguyễn Việt Đức',c:'lt-sign lt-name'}
+   {t:'From: Nguyễn Việt Đức',c:'lt-sign lt-from'}
   ];
   let modal=null,box=null,words=[],timer=0,openTimer=0,lastFocus=null;
   function build(){
