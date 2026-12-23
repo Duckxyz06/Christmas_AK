@@ -36,7 +36,7 @@
   if(auto||Math.abs(targetAngle-angle)>.0001)raf=requestAnimationFrame(frame);else last=0;
  }
  function rotateBy(d){targetAngle+=d;request()}
- function setAuto(value){auto=value;spin.setAttribute('aria-pressed',String(value));spin.textContent=value?'Ⅱ Dừng xoay':'⟳ Xoay 360°';last=0;request()}
+ function setAuto(value){auto=value;spin.setAttribute('aria-pressed',String(value));spin.textContent=value?'Dừng xoay':'Xoay 360°';last=0;request()}
  spin.onclick=()=>setAuto(!auto);
  document.getElementById('turnLeft').onclick=()=>{setAuto(false);rotateBy(-Math.PI/5)};
  document.getElementById('turnRight').onclick=()=>{setAuto(false);rotateBy(Math.PI/5)};

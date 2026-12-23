@@ -377,3 +377,27 @@ html,body{max-width:100%;overflow-x:hidden}
 #menuPanel button,#menuPanel .ambience-button{max-width:100%;white-space:normal;line-height:1.2}
 #menuPanel .tree-controls,#menuPanel .ambience-controls{max-width:100%}
 #menuPanel,#menuPanel button,#menuPanel .ambience-button{font-size:min(1em,4.2vw)}
+
+/* Symbols drawn as SVG inside the buttons (no font glyphs → never shifts out of the button) */
+#turnLeft,#turnRight,#slidePrev,#slideNext,#slidePause{position:relative;font-size:0!important;line-height:0!important;color:transparent!important;text-shadow:none!important;padding:0}
+#turnLeft::before,#turnRight::before,#slidePrev::before,#slideNext::before,#slidePause::before{content:'';position:absolute;inset:24%;background:var(--ic) center/contain no-repeat;pointer-events:none}
+#turnLeft{--ic:url(assets/ui/ic-rotate-left.svg)}
+#turnRight{--ic:url(assets/ui/ic-rotate.svg)}
+#slidePrev{--ic:url(assets/ui/ic-prev.svg)}
+#slideNext{--ic:url(assets/ui/ic-next.svg)}
+#slidePause{--ic:url(assets/ui/ic-pause.svg)}
+#slidePause[aria-pressed="true"]{--ic:url(assets/ui/ic-play.svg)}
+#slidePrev::before,#slideNext::before{inset:20%}
+#spin{display:inline-flex!important;align-items:center;justify-content:center;gap:.4em}
+#spin::before{content:'';flex:0 0 1.35em;width:1.35em;height:1.35em;background:url(assets/ui/ic-rotate.svg) center/contain no-repeat}
+#spin[aria-pressed="true"]::before{background-image:url(assets/ui/ic-pause.svg)}
+#musicToggle>span[aria-hidden],#snowToggle>span[aria-hidden]{display:inline-block;flex:0 0 1.35em;width:1.35em;height:1.35em;font-size:0!important;vertical-align:-.3em;background:center/contain no-repeat}
+#musicToggle>span[aria-hidden]{background-image:url(assets/ui/ic-music.svg)}
+#snowToggle>span[aria-hidden]{background-image:url(assets/ui/ic-snow.svg)}
+body #musicToggle[aria-pressed="true"]>span[aria-hidden],body #snowToggle[aria-pressed="true"]>span[aria-hidden]{filter:invert(1) sepia(1) saturate(6) hue-rotate(295deg) brightness(.85)}
+body.clean-view .eye-toggle{background:url(assets/ui/btn-close.svg) center/100% 100% no-repeat!important;border:0!important;box-shadow:0 4px 12px #d9327a66!important;opacity:.95!important}
+body.clean-view .eye-toggle>*{display:none!important}
+#musicToggle>span[aria-hidden],#snowToggle>span[aria-hidden]{flex:0 0 20px;width:20px!important;height:20px!important;vertical-align:-5px}
+#slidePrev::before,#slideNext::before,#slidePause::before,#turnLeft::before,#turnRight::before{inset:18%}
+body #musicToggle[aria-pressed="true"]>span[aria-hidden]{filter:none;background-image:url(assets/ui/ic-music-pink.svg)}
+body #snowToggle[aria-pressed="true"]>span[aria-hidden]{filter:none;background-image:url(assets/ui/ic-snow-pink.svg)}
