@@ -47,8 +47,10 @@
       if(n===last&&c.classList.contains('on'))return;last=n;clearTimeout(fadeT);
       c.classList.remove('on','say','fade');const ni=img(n);im.replaceWith(ni);im=ni;
       b.firstChild.textContent=LINES[n-1]||'Merry Christmas!';place();void c.offsetWidth;
-      c.classList.add('on','say');fadeT=setTimeout(()=>c.classList.add('fade'),5200);
+      c.classList.add('on','say');fadeT=setTimeout(()=>c.classList.add('fade'),3000);
     }
+    function again(){if(!c.classList.contains('on'))return;clearTimeout(fadeT);c.classList.remove('say','fade');im.style.animation='none';void c.offsetWidth;im.style.animation='';c.classList.add('say');fadeT=setTimeout(()=>c.classList.add('fade'),3000)}
+    c.addEventListener('click',again);
     function sync(){const m=/(\d+)\s*\//.exec(nav.textContent||'');if(m&&v.open)show(+m[1]);}
     new MutationObserver(sync).observe(nav,{childList:true,characterData:true,subtree:true});
     if('ResizeObserver' in window)new ResizeObserver(place).observe(media);

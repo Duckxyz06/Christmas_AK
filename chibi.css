@@ -23,6 +23,7 @@
 /* 2) Chibi theo từng kỷ niệm */
 #memChibi{position:absolute;z-index:4;right:10px;top:0;height:clamp(92px,17vh,128px);pointer-events:none;opacity:0}
 #memChibi.on{opacity:1}
+#memChibi .cb{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #memChibi .cb{animation:cbHop .75s ease-out 1,cbIdle 1.9s ease-in-out .8s infinite}
 #memChibi .cb-bub{right:calc(100% - 18px);bottom:78%;opacity:0;max-width:min(200px,48vw)}
 #memChibi.say .cb-bub{animation:cbBubIn .35s ease-out .35s forwards}
