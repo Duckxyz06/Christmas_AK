@@ -345,3 +345,20 @@ body #letterModal .lt-p{line-height:2;font-size:.84em}
 body #letterModal .lt-p.lt-head{font-size:1.8em;line-height:1.25}
 body #letterModal .lt-p.lt-merry{font-size:1.3em;line-height:1.4}
 body #letterModal .lt-p.lt-from{font-size:1.45em;line-height:1.3}
+
+/* ===== Pink UI buttons ===== */
+:root{--pk1:#ff9fc4;--pk2:#ff6fa6;--pk3:#e0438a;--pkText:#fff}
+body .icon-btn,.christmas-header .icon-btn,.tree-controls .icon-btn,.spin,body .ambience-button,body .eye-toggle,.clean-view .eye-toggle,#starVideoModal .sv-close,body .presentation-pause,.nav button,.close,#viewer .close{
+ background:linear-gradient(180deg,#ffb3d0,#ff6fa6)!important;border:1.5px solid #fff!important;color:#fff!important;
+ box-shadow:0 4px 14px #d9327a66,inset 0 1px 0 #ffffffaa!important;text-shadow:0 1px 2px #b02a6288;opacity:1!important}
+body .eye-toggle,.clean-view .eye-toggle{opacity:.92!important}
+body .icon-btn:hover,.spin:hover,body .ambience-button:hover,body .eye-toggle:hover,#starVideoModal .sv-close:hover,.nav button:hover,.close:hover,
+body .icon-btn:focus-visible,body .eye-toggle:focus-visible,#starVideoModal .sv-close:focus-visible,.nav button:focus-visible{background:linear-gradient(180deg,#ff9cc2,#e0438a)!important}
+body .ambience-button[aria-pressed="true"]{background:linear-gradient(180deg,#fff,#ffd3e5)!important;color:#c01f60!important;border-color:#ff6fa6!important;text-shadow:none}
+body #viewer .nav,body #viewer .dialog-top{background:#fff0f6f5!important;color:#b02a62}
+#menuPanel{background:#ffe6f0ee!important;border:1.5px solid #ffb3cd!important;box-shadow:0 12px 34px #c0306e55!important}
+#slideshowTip,#slideshowTip i{background:#fff!important;color:#b02a62!important;border:1.5px solid #ffb3cd}
+#slideshowTip i{border-top:0;border-left:0}
+#starVideoModal{background:#4a0e2cdd!important}
+#starVideoModal video{border-color:#ffb3cd!important}
+#letterModal{background:#4a0e2cd9!important}
