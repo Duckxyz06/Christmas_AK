@@ -259,3 +259,8 @@ body #viewer .media{background:#ffd9e8}
 #star.star-hint{animation:starHint 1.3s ease-in-out infinite}
 @keyframes starHint{50%{filter:drop-shadow(0 0 14px #fff6c0) drop-shadow(0 0 28px #ffd36a) brightness(1.25)}}
 html.sv-open #starTip{display:none}
+
+/* Bong bóng hướng dẫn: nằm bên trái nút nơ, không che nội dung phía trên */
+#fabTip{right:70px;bottom:3px;max-width:min(215px,calc(100vw - 112px));padding:8px 12px;font-size:13px;line-height:1.35;border-radius:14px;transform-origin:100% 70%}
+#fabTip i{right:-8px;bottom:17px;border-right:2px solid #ffb3cd;border-top:2px solid #ffb3cd;border-bottom:0;transform:rotate(45deg)}
+@keyframes tipFloat{50%{transform:translateX(-4px)}}
