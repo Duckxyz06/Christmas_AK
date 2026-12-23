@@ -28,6 +28,6 @@
     const au=music();if(resumeMusic&&au&&au.paused){au.play().catch(()=>{})}resumeMusic=false;
     if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}
   }
-  star.addEventListener('click',e=>{if(window.treeWasDragged)return;e.stopPropagation();open()});
+  star.addEventListener('click',e=>{if(window.treeWasDragged)return;e.stopPropagation();open();document.dispatchEvent(new Event('star-video-open'))});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&!modal.hidden){e.stopPropagation();close()}},true);
 })();
