@@ -362,3 +362,9 @@ body #viewer .nav,body #viewer .dialog-top{background:#fff0f6f5!important;color:
 #starVideoModal{background:#4a0e2cdd!important}
 #starVideoModal video{border-color:#ffb3cd!important}
 #letterModal{background:#4a0e2cd9!important}
+
+/* SVG pink icon buttons (no font glyphs, consistent on phones) */
+body #viewer #close,#starVideoModal .sv-close{background:url(assets/ui/btn-close.svg) center/100% 100% no-repeat!important;border:0!important;box-shadow:0 4px 12px #d9327a66!important;font-size:0!important;color:transparent!important;text-shadow:none}
+body #viewer #prev{background:url(assets/ui/btn-prev.svg) center/100% 100% no-repeat!important;border:0!important;box-shadow:0 3px 10px #d9327a55!important;font-size:0!important;color:transparent!important;text-shadow:none}
+body #viewer #next{background:url(assets/ui/btn-next.svg) center/100% 100% no-repeat!important;border:0!important;box-shadow:0 3px 10px #d9327a55!important;font-size:0!important;color:transparent!important;text-shadow:none}
+body #viewer #close:hover,body #viewer #prev:hover,body #viewer #next:hover,#starVideoModal .sv-close:hover{filter:brightness(1.07) saturate(1.1)}
